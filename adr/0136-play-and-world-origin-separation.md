@@ -242,7 +242,7 @@ layers, rather than a public alias that needs its own translation.
 - [ADR-0110](https://github.com/b4arena/spellkave/blob/caabec3c9a6160c10a7f394be9159638fe951144/specifications/adr/0110-operator-surface-leaves-the-public-website.md) D-2 —
   `WorkersCustomDomain` + same-origin Account-API proxy pattern, and the
   transport-not-principal rule this ADR's D-3 reuses unchanged
-- [ADR-0112](https://github.com/b4mad-technologies/sk-server/blob/main/adr/0112-phobos-player-runtime.md) D-5 — public DNS follows
+- [ADR-0112](https://github.com/b4mad-technologies/sk-meta/blob/main/adr/0112-phobos-player-runtime.md) D-5 — public DNS follows
   `liveTunnel`; enumerates `play.spellkave.com` as a tunnel CNAME
 - `infra/cloudflare/tunnel.ts`, `infra/cloudflare/worker.ts`,
   `infra/cloudflare/README.md`, `infra/cloudflare/telemetry.ts`
