@@ -155,7 +155,6 @@
 		resetLayoutRequest,
 		initialLayout,
 		initialLayoutMobile,
-		onLayoutChange,
 		onAct,
 		onMove,
 		onEndTurn,
@@ -222,8 +221,6 @@
 		 * breakpoint where it was captured; a different breakpoint starts clean. */
 		initialLayout?: MosaicLayout;
 		initialLayoutMobile?: boolean;
-		/** Settled presentation changes only; in-flight drag/pinch frames stay local. */
-		onLayoutChange?: (layout: MosaicLayout, mobile: boolean) => void;
 		onAct: (
 			action: PlayAction,
 			words?: string,
@@ -1842,9 +1839,6 @@
 	let isMobile = $state(false);
 	let layout = $state<MosaicLayout>(restLayout(false));
 	let layoutBeforeFocus: MosaicLayout | null = null;
-	function publishLayout(next: MosaicLayout): void {
-		onLayoutChange?.(copyLayout(next), isMobile);
-	}
 
 	/** `layout` is Svelte reactive state. Copy only the numeric contract at the
 	 * component boundary instead of passing its non-cloneable reactive proxy. */
@@ -1861,7 +1855,6 @@
 			layout = initialLayout !== undefined && initialLayoutMobile === isMobile
 				? copyLayout(initialLayout)
 				: restLayout(isMobile);
-			publishLayout(layout);
 			return;
 		}
 		const mql = window.matchMedia("(max-width: 63.99rem)");
@@ -1869,7 +1862,6 @@
 		layout = initialLayout !== undefined && initialLayoutMobile === isMobile
 			? copyLayout(initialLayout)
 			: restLayout(isMobile);
-		publishLayout(layout);
 		const onChange = (event: MediaQueryListEvent): void => {
 			// A manual layout from one breakpoint carries no meaning at the
 			// other — different columns, different stack — so the breakpoint
@@ -1925,7 +1917,6 @@
 			!TILE_IDS.some((id) => tileFillsViewport(previous, id, isMobile))
 		) layoutBeforeFocus = previous;
 		layout = next;
-		publishLayout(next);
 		const tick = currentTrailTick();
 		for (const id of TILE_IDS) {
 			const before = levelInLayout(previous, id, isMobile);

@@ -43,12 +43,6 @@
 		playObservation,
 		viewHasData,
 	} from "./lib/play-observation";
-	import {
-		capturePlayView,
-		createPlayRecording,
-		PLAY_RECORDING_SURFACE,
-		type PlayPresentation,
-	} from "./lib/play-recording";
 	import { playRumProducer } from "./lib/play-rum";
 	import {
 		isPlayAttemptBlocked,
@@ -183,8 +177,6 @@
 	let status = $state("Opening your world…");
 	let world = $state<CatalogWorld | null>(null);
 	let view = $state<PlayView | null>(null);
-	const recording = createPlayRecording();
-	let recordingPresentation: PlayPresentation | undefined = sandbox?.presentation;
 	let mapWatch = $state<PlayMapWatch | null>(null);
 	/** Live `world_time` tick (sk-jay0.1.1.14), for the seal cluster's readout.
 	 * `null` before a session has reported one at least once — the readout
@@ -277,13 +269,6 @@
 			: { code: last.refusalCode, detail: last.refusalDetail };
 	}
 	let retry = $state(0);
-	function recordView(nextView: PlayView): void {
-		recording.record(capturePlayView(nextView, recordingPresentation));
-	}
-	function recordLayout(layout: import("./lib/mosaic").MosaicLayout, mobile: boolean): void {
-		recordingPresentation = { layout, mobile };
-		if (view !== null) recordView(view);
-	}
 	/** Round 4 (refusals into the stream): an action's own result no longer
 	 * mounts as a status paragraph — it becomes an Explore stream line, or,
 	 * in Talk/Fight/Reaction, the dock's one notice. Either counts as
@@ -666,7 +651,6 @@
 					authorizedToolRoles,
 					onView: (nextView) => {
 						if (cancelled) return;
-						recordView(nextView);
 						view = nextView;
 						phase = "ready";
 						reconnecting = false;
@@ -1231,31 +1215,11 @@
 		feedbackOpen = true;
 	}
 
-	function downloadRecording(): void {
-		if (view === null) return;
-		const recordingExport = recording.export(PLAY_RECORDING_SURFACE, {
-			provenance: {
-				source: sandbox ? "fixture" : "live",
-				...(env.VITE_SPELLKAVE_RUM_VERSION ? { build: env.VITE_SPELLKAVE_RUM_VERSION } : {}),
-			},
-		});
-		const blob = new Blob([JSON.stringify(recordingExport, null, 2)], { type: "application/json" });
-		const href = URL.createObjectURL(blob);
-		const link = document.createElement("a");
-		link.href = href;
-		link.download = `spellkave-play-${new Date(recordingExport.capturedAt).toISOString().replaceAll(":", "-")}.json`;
-		link.click();
-		URL.revokeObjectURL(href);
-	}
-
 	const seatMenuSections = $derived.by((): DockBarSection[] => {
 		const sections: DockBarSection[] = [];
 		const layout: DockBarEntry[] = [];
 		if (seatMenuReady) layout.push({ id: "reset-layout", label: "Reset layout" });
 		if (seatMenuReady) layout.push({ id: "keyboard-shortcuts", label: "Keyboard shortcuts" });
-		if (!sandbox && seatMenuReady) {
-			layout.push({ id: "download-recording", label: "Download UI recording" });
-		}
 		if (layout.length > 0) sections.push({ entries: layout });
 
 		const account: DockBarEntry[] = [];
@@ -1284,9 +1248,6 @@
 				break;
 			case "keyboard-shortcuts":
 				keymapOpen = true;
-				break;
-			case "download-recording":
-				downloadRecording();
 				break;
 			case "switch-hero": {
 				switchOpen = true;
@@ -1430,7 +1391,6 @@
 			{resetLayoutRequest}
 			initialLayout={sandbox?.presentation?.layout}
 			initialLayoutMobile={sandbox?.presentation?.mobile}
-			onLayoutChange={recordLayout}
 			onAct={act}
 			onMove={move}
 			onEndTurn={endTurn}
