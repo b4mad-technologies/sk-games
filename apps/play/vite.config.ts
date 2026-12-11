@@ -213,11 +213,6 @@ export default defineConfig(({ mode }) => {
 	);
 	return {
 		base: "/",
-		build: {
-			rollupOptions: {
-				input: { main: resolve("index.html"), playground: resolve("playground.html") },
-			},
-		},
 		plugins: [
 			localRumPlugin(localRum, readLocalRumUpstream({ ...loadEnv(mode, process.cwd(), ""), ...process.env })),
 			requireLoginOrigin(),

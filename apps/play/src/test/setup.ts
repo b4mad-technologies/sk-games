@@ -2,7 +2,7 @@ if (typeof URL.createObjectURL !== "function") URL.createObjectURL = () => "blob
 if (typeof URL.revokeObjectURL !== "function") URL.revokeObjectURL = () => {};
 
 // Keep browser tests offline while allowing the same static reference renderer
-// used by production Play and the Creation playground. Individual tests may
+// used by production Play. Individual tests may
 // replace this with their own fetch mock.
 const nativeFetch = globalThis.fetch;
 if (nativeFetch) {

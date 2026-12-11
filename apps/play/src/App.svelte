@@ -118,7 +118,6 @@
 	}
 
 	let {
-		sandbox: sandboxProp,
 		dockExtras,
 		accountLoader = fetchAccount,
 		catalogLoader = fetchWorldCatalog,
@@ -129,7 +128,6 @@
 		worldStartingRetryMs = DEFAULT_WORLD_STARTING_RETRY_MS,
 		worldStartingMaxMs = DEFAULT_WORLD_STARTING_MAX_MS,
 	}: {
-		sandbox?: import("./lib/play-sandbox").PlaySandbox;
 		dockExtras?: Snippet;
 		accountLoader?: AccountLoader;
 		catalogLoader?: CatalogLoader;
@@ -142,33 +140,31 @@
 	} = $props();
 
 	const env = import.meta.env as Record<string, string | undefined>;
-	// The connection mode is mount-scoped; scene changes remount this component.
-	const sandbox = untrack(() => sandboxProp);
-	const authConfig = sandbox ? null : readAuthConfig(env);
+	const authConfig = readAuthConfig(env);
 	const origin = typeof window === "undefined" ? "https://play.spellkave.com" : window.location.origin;
 	const accountApiUrl = readAccountApiUrl(env, origin);
 	const catalogUrl = publicSiteBaseUrl(env);
 	const worldUrl = readWorldUrl(env, origin);
 	/** Gateway origin for the map tile's canvas; `null` degrades to the tile's own blocked state. */
-	const gatewayOrigin = sandbox ? null : tryReadGatewayUrl(env);
+	const gatewayOrigin = tryReadGatewayUrl(env);
 	/** Hosted maps site unless `VITE_SPELLKAVE_MAPS_URL` names another origin
 	 * or is `off` (`null`: no link, for a local world the hosted site does
 	 * not show). */
 	const mapsOrigin = tryReadMapsUrl(env);
 	// A map/art gateway may deliberately provide no feedback MCP transport.
 	const feedbackGatewayOrigin = env.VITE_SPELLKAVE_FEEDBACK_ENABLED === "false" ? null : gatewayOrigin;
-	const initialSession = sandbox?.session ?? (typeof window === "undefined" ? null : readSession(window.sessionStorage));
+	const initialSession = typeof window === "undefined" ? null : readSession(window.sessionStorage);
 
 	let session = $state<AuthSession | null>(initialSession);
 	let requestedSlug = $state<string | null>(
-		sandbox ? sandbox.world.slug : typeof window === "undefined"
+		typeof window === "undefined"
 			? null
 			: (worldFromSearch(window.location.search) ?? pendingWorld(window.sessionStorage)),
 	);
 	// `?actor=<id>` next to `?world=` names the hero to play. It is remembered
 	// like the seat menu's choice and stays a preference: the module checks the
 	// binding (ADR-0161 D-6).
-	if (!sandbox && typeof window !== "undefined") {
+	if (typeof window !== "undefined") {
 		rememberSeat(window.sessionStorage, untrack(() => requestedSlug), actorFromSearch(window.location.search));
 	}
 	let phase = $state<
@@ -468,8 +464,8 @@
 			.then(async (token) => {
 				if (cancelled || token === undefined) return;
 				const [nextAccount, worlds] = await Promise.all([
-					sandbox ? Promise.resolve(sandbox.account) : accountLoader(accountApiUrl, token),
-					sandbox ? Promise.resolve([sandbox.world]) : catalogLoader(catalogUrl),
+					accountLoader(accountApiUrl, token),
+					catalogLoader(catalogUrl),
 				]);
 				if (cancelled) return;
 				// Two capability tiers, and Play needs BOTH. `world.play`/`world.oversee`
@@ -517,10 +513,10 @@
 				// attempt still gets its terminal (#3482 re-review of #3477 nit).
 				attempt = connectionObserver.start();
 				const thisAttempt = attempt;
-				if (!sandbox) await playRumProducer.setContext(nextAccount.sub, destination.slug);
+				await playRumProducer.setContext(nextAccount.sub, destination.slug);
 				if (cancelled) return;
 				requestedSlug = destination.slug;
-				if (!sandbox) rememberWorld(window.sessionStorage, destination.slug);
+				rememberWorld(window.sessionStorage, destination.slug);
 				const nextWorld = worlds.find((candidate) => candidate.slug === destination.slug) ?? null;
 				if (nextWorld === null || nextWorld.db === undefined) {
 					// No `openSession` attempt happens on this path either.
@@ -538,14 +534,14 @@
 					nextAccount.seat !== null && nextAccount.seat.slug === destination.slug
 						? nextAccount.seat
 						: null;
-				const selected = sandbox ? null : selectedSeat(window.sessionStorage);
+				const selected = selectedSeat(window.sessionStorage);
 				const selectedHere = selected !== null && selected.slug === destination.slug;
 				// `account.seats` (when the API has it and this world was readable) is
 				// the held set; the board is then not needed to find `mine` rows.
-				const accountHeld = sandbox ? null : heldSeatsFromAccount(nextAccount, destination.slug);
-				if (!sandbox) lastAccount = nextAccount;
+				const accountHeld = heldSeatsFromAccount(nextAccount, destination.slug);
+				lastAccount = nextAccount;
 				let board: PlaySeat[] | null = null;
-				if (!sandbox && accountHeld === null && (selectedHere || accountSeat === null)) {
+				if (accountHeld === null && (selectedHere || accountSeat === null)) {
 					try {
 						board = playSeatsFromBoard(await seatsLoader(accountApiUrl, token, destination.slug));
 					} catch {
@@ -643,7 +639,7 @@
 				// This path (an actual `openSession` call) closes with exactly one
 				// of `connected`/`error`, with `stalled` a non-terminal warning if
 				// neither has landed within CONNECT_STALLED_MS (sk-jay0.6.38.25).
-				const handle = await (sandbox?.openWorld ?? worldOpener)({
+				const handle = await worldOpener({
 					url: worldUrl,
 					db: nextWorld.db,
 					token,
@@ -706,7 +702,7 @@
 					return;
 				}
 				worldHandle = handle;
-				if (!sandbox) void refreshHeldSeats(token, () => cancelled);
+				void refreshHeldSeats(token, () => cancelled);
 				// The selected item must be read by this new, now-available handle.
 				itemDetailGeneration += 1;
 				occupantDetailGeneration += 1;
@@ -1171,7 +1167,6 @@
 	}
 
 	function logOut(): void {
-		if (sandbox) return;
 		worldHandle?.disconnect();
 		playRumProducer.clearContext();
 		// Clears this tab and POSTs to the login site's /logout, which ends the
@@ -1223,15 +1218,15 @@
 		if (layout.length > 0) sections.push({ entries: layout });
 
 		const account: DockBarEntry[] = [];
-		if (!sandbox && seatMenuReady) {
+		if (seatMenuReady) {
 			account.push({ id: "switch-hero", label: "Switch hero" });
 		}
-		if (!sandbox) account.push({ id: "send-feedback", label: "Send feedback" });
-		if (!sandbox) account.push({ id: "sign-out", label: "Sign out" });
-		if (account.length > 0) sections.push({ entries: account });
+		account.push({ id: "send-feedback", label: "Send feedback" });
+		account.push({ id: "sign-out", label: "Sign out" });
+		sections.push({ entries: account });
 
 		const site: DockBarEntry[] = [];
-		if (!sandbox) site.push({ id: "account", label: "Account" });
+		site.push({ id: "account", label: "Account" });
 		site.push({ id: "site", label: "spellkave.com" });
 		sections.push({ entries: site });
 
@@ -1320,25 +1315,23 @@
 				<DockBar>{@render sealButton()}</DockBar>
 			</div>
 		{/if}
-		{#if !sandbox}<FeedbackDialog bind:open={feedbackOpen} gatewayOrigin={feedbackGatewayOrigin} accessToken={session?.access_token ?? ""} />{/if}
+		<FeedbackDialog bind:open={feedbackOpen} gatewayOrigin={feedbackGatewayOrigin} accessToken={session?.access_token ?? ""} />
 		<KeymapDialog bind:open={keymapOpen} />
-		{#if !sandbox}
-			<SwitchHeroDialog
-				bind:open={switchOpen}
-				seats={heldSeats}
-				{activeKey}
-				onSelect={selectHero}
-				freeSeats={freeHeroes.map((row) => ({
-					key: seatKey(requestedSlug ?? "", row.actor_id),
-					hero: row.name,
-					world: world?.name ?? "this world",
-				}))}
-				worldName={world?.name ?? "this world"}
-				claiming={claimingFree !== null}
-				error={switchError}
-				onClaim={(key) => void claimFromSwitchDialog(key)}
-			/>
-		{/if}
+		<SwitchHeroDialog
+			bind:open={switchOpen}
+			seats={heldSeats}
+			{activeKey}
+			onSelect={selectHero}
+			freeSeats={freeHeroes.map((row) => ({
+				key: seatKey(requestedSlug ?? "", row.actor_id),
+				hero: row.name,
+				world: world?.name ?? "this world",
+			}))}
+			worldName={world?.name ?? "this world"}
+			claiming={claimingFree !== null}
+			error={switchError}
+			onClaim={(key) => void claimFromSwitchDialog(key)}
+		/>
 	{/if}
 
 	{#if phase !== "ready" || view === null}
@@ -1389,8 +1382,6 @@
 			seal={session !== null ? sealButton : undefined}
 			{dockExtras}
 			{resetLayoutRequest}
-			initialLayout={sandbox?.presentation?.layout}
-			initialLayoutMobile={sandbox?.presentation?.mobile}
 			onAct={act}
 			onMove={move}
 			onEndTurn={endTurn}

@@ -2,7 +2,6 @@ import type { WorldEvent } from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 import type { PlaySpeech } from "./play-view";
 import {
-	actionAcceptsUtterance,
 	actionsFromManipulationContext,
 	actionsFromSenseContext,
 	actionTakesInput,
@@ -953,14 +952,6 @@ describe("play view mappers", () => {
 		expect(humaniseNodeId("inn/common_room")).toBe("Common Room");
 		const unnamed = sceneFromPayload({ details: { ...scene.details, node_display_name: "" } }, "1");
 		expect(unnamed.place?.name).toBe("Station");
-	});
-
-	it("recognises canonical speech descriptors even when the supplied verb class is manipulate", () => {
-		// The recorded live cellar fight supplies actor-carried Speak Aloud
-		// through `manipulate`, but the descriptor remains the authoritative
-		// free-text contract.
-		expect(actionAcceptsUtterance("manipulate", "srd/speak-aloud", "Speak Aloud")).toBe(true);
-		expect(actionAcceptsUtterance("manipulate", "srd/action/dodge", "Dodge")).toBe(false);
 	});
 
 	it("prefers the SDK's own participant name over the scene map (a fight on a session grid lists no occupants)", () => {

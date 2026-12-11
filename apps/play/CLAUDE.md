@@ -325,8 +325,7 @@ out of this file.
 |---|---|
 | `play-dev-local`, `play-gateway-local`, `play-rum-local`, `src/lib/dev-local.ts`, local maps/subject art | [`docs/local-play.md`](docs/local-play.md) |
 | `src/lib/play-telemetry.ts`, RUM (`play-rum.ts`, `_rumdata`), the connect lifecycle, any new telemetry field | [`docs/telemetry.md`](docs/telemetry.md) |
-| Activity/turn detail, the Table stream filters, feedback, item/field readers, `playground.html`, `demo.html`, `check:no-scroll` | [`docs/shell-behaviour.md`](docs/shell-behaviour.md) |
-| Playground recordings | [`docs/recordings.md`](docs/recordings.md) |
+| Activity/turn detail, the Table stream filters, feedback, item/field readers, `demo.html`, `check:no-scroll` | [`docs/shell-behaviour.md`](docs/shell-behaviour.md) |
 
 ## The client action trail
 

@@ -1411,22 +1411,6 @@ function actionLabel(displayName: string, targetName: string, descriptor: string
 	return name || targetName;
 }
 
-/**
- * Replay-only normalization for old recorded PlayViews. Live discovery uses
- * the authored `accepts_utterance` fact directly in
- * `actionsFromManipulationContext`; it never guesses from action names.
- * `play-recording.ts` retains this fallback for checked-in historical scenes.
- */
-export function actionAcceptsUtterance(
-	verb: string,
-	descriptor: string,
-	displayName: string,
-): boolean {
-	if (/^srd\/(speak-to|speak-aloud|speak)/.test(descriptor)) return true;
-	if (verb !== "communicate") return false;
-	return /^(say|speak)\b/i.test(displayName);
-}
-
 function inputFromRow(row: Record<string, unknown>): { input?: PlayActionInput } {
 	const source = row.input;
 	if (!isRecord(source) || !Array.isArray(source.fields)) return {};
