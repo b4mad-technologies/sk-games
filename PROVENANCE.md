@@ -56,7 +56,7 @@ Scripts run through pnpm (`pnpm run`, `pnpm exec`) get the tsx loader;
 
 | Package | Source |
 | --- | --- |
-| `@spellkave/agent-observability`, `author-tools`, `host`, `play-tools`, `tool-contracts`, `world-client` | npm, from [sk-sdk](https://github.com/b4mad-technologies/sk-sdk) |
+| `@spellkave/agent-observability`, `author-tools`, `host`, `play-tools`, `tool-contracts`, `world-client` | npm 0.2.0, from [sk-sdk](https://github.com/b4mad-technologies/sk-sdk) |
 
 ## Needed from other repositories
 

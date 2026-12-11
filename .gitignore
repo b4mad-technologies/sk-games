@@ -12,6 +12,3 @@ coverage/
 
 # Design system tarballs packed from sk-sites (scripts/pack-design-system).
 .tarballs/
-
-# Interim: packed sk-sdk candidate tarballs, until the release is on npm.
-.sdk-candidates/

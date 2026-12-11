@@ -20,18 +20,6 @@ allowBuilds:
   sharp: false
 
 overrides:
-  # Interim: sk-sdk packed candidates, until the release is on npm. Copy the
-  # tarballs from sk-sdk acc4db8 into .sdk-candidates/acc4db8/ (ignored).
-  # Remove this block after the release.
-  '@spellkave/agent-observability': file:.sdk-candidates/acc4db8/spellkave-agent-observability-0.2.0.tgz
-  '@spellkave/author-tools': file:.sdk-candidates/acc4db8/spellkave-author-tools-0.2.0.tgz
-  '@spellkave/host': file:.sdk-candidates/acc4db8/spellkave-host-0.2.0.tgz
-  '@spellkave/play-tools': file:.sdk-candidates/acc4db8/spellkave-play-tools-0.2.0.tgz
-  '@spellkave/tool-contracts': file:.sdk-candidates/acc4db8/spellkave-tool-contracts-0.2.0.tgz
-  '@spellkave/world-client': file:.sdk-candidates/acc4db8/spellkave-world-client-0.2.0.tgz
-  '@spellkave/world-manifest': file:.sdk-candidates/acc4db8/spellkave-world-manifest-0.2.0.tgz
-  '@spellkave/world-map': file:.sdk-candidates/acc4db8/spellkave-world-map-0.2.0.tgz
-  '@spellkave/world-model': file:.sdk-candidates/acc4db8/spellkave-world-model-0.2.0.tgz
   # Design system from sk-sites. Not on npm yet: these point at tarballs
   # packed and unpacked by scripts/pack-design-system. Remove once published.
   '@spellkave/ui': file:.tarballs/ui
@@ -49,8 +37,17 @@ overrides:
   'miniflare>undici': 7.30.1
   'dompurify@<=3.4.16': 3.4.17
 
-# Exact npm server packages required by the acc4db8 SDK candidates.
+# Exact newly published SDK and server versions; keep the release-age rule scoped.
 minimumReleaseAgeExclude:
   - '@spellkave/authoring-wasm@3.1.0'
   - '@spellkave/bindings@3.1.0'
   - '@spellkave/validate-wasm@3.1.0'
+  - '@spellkave/agent-observability@0.2.0'
+  - '@spellkave/author-tools@0.2.0'
+  - '@spellkave/host@0.2.0'
+  - '@spellkave/play-tools@0.2.0'
+  - '@spellkave/tool-contracts@0.2.0'
+  - '@spellkave/world-client@0.2.0'
+  - '@spellkave/world-manifest@0.2.0'
+  - '@spellkave/world-map@0.2.0'
+  - '@spellkave/world-model@0.2.0'
