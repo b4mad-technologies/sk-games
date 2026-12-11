@@ -10,7 +10,7 @@
 		startLogin,
 		startSessionRenewal,
 	} from "@spellkave/authkit";
-	import type { IntentInputValues } from "@spellkave/sdk";
+	import type { IntentInputValues } from "@spellkave/world-client";
 	import type { ToolRole } from "@spellkave/tool-contracts";
 	import type { DockBarEntry, DockBarSection, SeatBoardSeat } from "@spellkave/ui";
 	import { DockBar, DockBarMenu, DockTick, PRODUCT_APP_URLS, wovenTextureUrls } from "@spellkave/ui";

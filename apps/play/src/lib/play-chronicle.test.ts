@@ -2,7 +2,7 @@ import {
 	createWorldEventFanout,
 	type WorldEvent,
 	type WorldEventBuilder,
-} from "@spellkave/tool-runtime";
+} from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 import { downedHeroView } from "../playground/fixtures";
 import {
@@ -116,7 +116,7 @@ describe("playChronicleEntry", () => {
 		const dealt: WorldEvent = {
 			kind: "dealt_condition",
 			target_name: "Cellar Rat 1",
-			condition_id: "srd/condition/dead",
+			condition_definition_id: "srd/condition/dead",
 			applied: true,
 			source_entity_id: "7",
 			observed_at_tick: 61,
@@ -133,7 +133,7 @@ describe("playChronicleEntry", () => {
 			inscribed_by: "9",
 			inscribed_by_name: "Crypt Warden",
 			inscribed_at: 70,
-			addressee: 5,
+			addressee: "5",
 			addressee_name: null,
 			addressed_at_self: true,
 			label: "Ranged Attack misses",
@@ -154,7 +154,7 @@ describe("playChronicleEntry", () => {
 		const controlled: WorldEvent = {
 			kind: "dealt_condition",
 			target_name: "Cellar Rat 1",
-			condition_id: "core/condition/controlled",
+			condition_definition_id: "core/condition/controlled",
 			applied: true,
 			source_entity_id: null,
 			observed_at_tick: 62,
@@ -163,7 +163,7 @@ describe("playChronicleEntry", () => {
 	});
 
 	it("drops the DM's creation and level-up workflow conditions (sk-jay0.1.8.96)", () => {
-		for (const condition_id of [
+		for (const condition_definition_id of [
 			"dm/creation/pending/name",
 			"dm/creation/drafting",
 			"dm/level-up/drafting",
@@ -171,7 +171,7 @@ describe("playChronicleEntry", () => {
 			for (const applied of [true, false]) {
 				const event: WorldEvent = {
 					kind: "self_condition_changed",
-					condition_id,
+					condition_definition_id,
 					applied,
 					source_entity_id: "4",
 					observed_at_tick: 3,
@@ -184,7 +184,7 @@ describe("playChronicleEntry", () => {
 	it("still narrates a rules condition on the hero, by its label", () => {
 		const prone: WorldEvent = {
 			kind: "self_condition_changed",
-			condition_id: "srd/condition/prone",
+			condition_definition_id: "srd/condition/prone",
 			applied: true,
 			source_entity_id: null,
 			observed_at_tick: 3,
@@ -198,7 +198,7 @@ describe("playChronicleEntry", () => {
 	it("tells going down as one plain sentence, and waking up by the label (sk-jay0.1.8.102)", () => {
 		const unconscious: WorldEvent = {
 			kind: "self_condition_changed",
-			condition_id: "srd/condition/unconscious",
+			condition_definition_id: "srd/condition/unconscious",
 			applied: true,
 			source_entity_id: null,
 			observed_at_tick: 3,
@@ -363,7 +363,7 @@ describe("event sentences never show an entity id or a template id", () => {
 				inscribed_by: "9",
 				inscribed_by_name: "Aldwin",
 				inscribed_at: 70,
-				addressee: 5,
+				addressee: "5",
 				addressee_name: "Hesper",
 				addressed_at_self: false,
 				location_kind: "place_node",
@@ -434,14 +434,14 @@ describe("event sentences never show an entity id or a template id", () => {
 			},
 			{
 				kind: "self_condition_changed",
-				condition_id: "srd/condition/unconscious",
+				condition_definition_id: "srd/condition/unconscious",
 				applied: true,
 				source_entity_id: "170",
 				observed_at_tick: 1,
 			},
 			{
 				kind: "self_condition_changed",
-				condition_id: "other/bundle/no-action",
+				condition_definition_id: "other/bundle/no-action",
 				applied: false,
 				source_entity_id: null,
 				observed_at_tick: 1,
@@ -449,7 +449,7 @@ describe("event sentences never show an entity id or a template id", () => {
 			{
 				kind: "dealt_condition",
 				target_name: "Cellar Rat 1",
-				condition_id: "srd/condition/dead",
+				condition_definition_id: "srd/condition/dead",
 				applied: true,
 				source_entity_id: HERO,
 				observed_at_tick: 1,
@@ -486,7 +486,7 @@ describe("event sentences never show an entity id or a template id", () => {
 				inscribed_by: "170",
 				inscribed_by_name: null,
 				inscribed_at: 1,
-				addressee: 168,
+				addressee: "168",
 				addressee_name: null,
 				addressed_at_self: true,
 				location_kind: "place_node",
@@ -714,7 +714,7 @@ describe("appendPlayChronicle — a hero-only session is not narrated (sk-jay0.1
 describe("appendPlayChronicle — going down folds into one line (sk-jay0.1.8.96 s7)", () => {
 	const condition = (id: string, applied: boolean, tick = 59): WorldEvent => ({
 		kind: "self_condition_changed",
-		condition_id: id,
+		condition_definition_id: id,
 		applied,
 		source_entity_id: "170",
 		observed_at_tick: tick,
@@ -839,7 +839,7 @@ describe("appendPlayChronicle — going down folds into one line (sk-jay0.1.8.96
 				{
 					kind: "dealt_condition",
 					target_name: "Cellar Rat 1",
-					condition_id: "srd/condition/prone",
+					condition_definition_id: "srd/condition/prone",
 					applied: true,
 					source_entity_id: "168",
 					observed_at_tick: 59,

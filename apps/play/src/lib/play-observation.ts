@@ -1,6 +1,6 @@
 /** Structured UI milestones. No labels, speech, arguments, or error text. */
 
-import type { SessionPhase } from "@spellkave/session";
+import type { SessionPhase } from "@spellkave/host";
 import type { PlayOperations } from "./play-operations";
 import { combatFromView, dialogueFromView, threadFromView } from "./play-table";
 import type { PlayView } from "./play-view";

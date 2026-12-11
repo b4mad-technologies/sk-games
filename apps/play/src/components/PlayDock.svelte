@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { IntentInputValues } from "@spellkave/sdk";
+	import type { IntentInputValues } from "@spellkave/world-client";
 	import type {
 		DockBarEntry,
 		DockBarSection,

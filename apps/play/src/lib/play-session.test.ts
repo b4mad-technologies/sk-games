@@ -2,7 +2,7 @@ import {
 	buildSubscribeSet,
 	type ReaderManifest,
 	WATCH_BUFFER_REQUIRED_TABLES,
-} from "@spellkave/sdk";
+} from "@spellkave/world-client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	actRefusal,
@@ -17,7 +17,7 @@ import { playCopy } from "./player-copy";
 
 // `openPlaySession`'s own `readView` wires every `spellkave_self_states`
 // kind straight to a live PLAYER tool call — this harness fakes that one
-// seam (`@spellkave/session`'s `openSession` and the browser role tools it
+// seam (`@spellkave/host`'s `openSession` and the browser role tools it
 // builds), the same mocking shape `play-item-selection.test.ts` already
 // uses for the item-detail read.
 const economyTools = vi.hoisted(() => new Map<string, { execute: ReturnType<typeof vi.fn> }>());
@@ -28,7 +28,7 @@ const economyTools = vi.hoisted(() => new Map<string, { execute: ReturnType<type
 interface OpenSessionFake {
 	actorId: string;
 	session: {
-		conn: { db: import("@spellkave/sdk").SnapshotDb };
+		conn: { db: import("@spellkave/world-client").SnapshotDb };
 		worldEvents: { diffAndAdvance: () => unknown[] };
 		currentWorldTick?: () => bigint;
 	};
@@ -42,8 +42,8 @@ const openSessionMock = vi.hoisted(() =>
 			session: {
 				conn: {
 					db: {
-						visible_entity_tag: { iter: () => [] },
-						visible_entity_tag_coverage: {
+						entity_tag: { iter: () => [] },
+						entity_tag_coverage: {
 							iter: () => [{ status: "complete", projectionVersion: 1 }],
 						},
 					},
@@ -55,7 +55,7 @@ const openSessionMock = vi.hoisted(() =>
 		}),
 	),
 );
-vi.mock("@spellkave/session", () => ({
+vi.mock("@spellkave/host", () => ({
 	openSession: openSessionMock,
 	PLAY_CONNECT_PHASE_TIMEOUT_MS: 30_000,
 }));
@@ -81,9 +81,9 @@ it.each([
 		tool: "spellkave_communicate",
 		words: " Hello ",
 		params: {
-			target_id: "entity:9",
-			speech_act_id: "orbital/say",
-			utterance: "Hello",
+			target_ref: "entity:9",
+			action_id: "orbital/say",
+			dispatch_text: "Hello",
 			args_json: JSON.stringify({ dispatch_text: "Hello" }),
 		},
 	},
@@ -92,7 +92,7 @@ it.each([
 		descriptor: "orbital/answer",
 		tool: "spellkave_communicate",
 		words: undefined,
-		params: { target_id: "entity:9", speech_act_id: "orbital/answer", args_json: "{}" },
+		params: { target_ref: "entity:9", action_id: "orbital/answer", args_json: "{}" },
 	},
 	{
 		verb: "sensing",
@@ -181,9 +181,9 @@ it("carries structured character-creation input as the shared draft values", asy
 			{ name: "Mira" },
 		);
 		expect(execute).toHaveBeenCalledWith("play", {
-			target_id: "entity:4",
-			speech_act_id: "dm/creation/input/name",
-			utterance: '{"name":"Mira"}',
+			target_ref: "entity:4",
+			action_id: "dm/creation/input/name",
+			dispatch_text: '{"name":"Mira"}',
 			args_json: '{"dispatch_text":"{\\"name\\":\\"Mira\\"}"}',
 		});
 	} finally {
@@ -226,9 +226,9 @@ it("keeps args_json-channel form values out of speech while retaining legacy fie
 			{ words: "hello", count: 2, legacy: "old" },
 		);
 		expect(execute).toHaveBeenCalledWith("play", {
-			target_id: "entity:4",
-			speech_act_id: "dm/example/mixed-input",
-			utterance: '{"legacy":"old"}',
+			target_ref: "entity:4",
+			action_id: "dm/example/mixed-input",
+			dispatch_text: '{"legacy":"old"}',
 			args_json: JSON.stringify({ count: 2, dispatch_text: '{"legacy":"old"}' }),
 		});
 	} finally {
@@ -266,11 +266,10 @@ it("copies a reactive prompt occurrence context before the Attempt snapshot", as
 			new Proxy({}, {}),
 		);
 		expect(execute).toHaveBeenCalledWith("play", {
-			target_id: "entity:4",
-			speech_act_id: "dm/creation/class/barbarian",
-			args_json: JSON.stringify({
-				semantic_context: { source_ref: "entity:4", occurrence_id: "42" },
-			}),
+			target_ref: "entity:4",
+			action_id: "dm/creation/class/barbarian",
+			args_json: "{}",
+			occurrence_id: "42",
 		});
 	} finally {
 		handle.disconnect();
@@ -429,7 +428,7 @@ it("allows a repaired speech draft after a server rejection", async () => {
 		expect((repeat as Error).message).not.toMatch(/unchanged observed|\bdraft\b|\bfacts?\b/i);
 		await handle.act(action, "Mira");
 		expect(execute).toHaveBeenCalledTimes(2);
-		expect(execute.mock.calls.map((call) => call[1]?.utterance)).toEqual(["wrong", "Mira"]);
+		expect(execute.mock.calls.map((call) => call[1]?.dispatch_text)).toEqual(["wrong", "Mira"]);
 	} finally {
 		handle.disconnect();
 	}
@@ -762,12 +761,12 @@ describe("openPlaySession — connect phase and error wiring (sk-jay0.6.38.25)",
 
 // #3487 root cause (found during the sk-jay0.1.1.14 investigation): Play used
 // to pass `readerManifests: [{ requiredTables: [...WATCH_BUFFER_REQUIRED_TABLES] }]`
-// verbatim to `openSession`. `buildSubscribeSet` (`packages/spellkave-sdk/src/
+// verbatim to `openSession`. `buildSubscribeSet` (`packages/spellkave-world-client/src/
 // connection.ts`) treats ANY supplied `readerManifests` as a total
 // REPLACEMENT of its own default reader-scoped union, never an addition —
 // so that line silently narrowed Play's whole subscription to just the watch
-// buffer's tables plus `CONNECTION_BASELINE`, dropping `visible_place_node`/
-// `visible_place_edge`/`place_edge_affordance` and everything else
+// buffer's tables plus `CONNECTION_BASELINE`, dropping `place_node`/
+// `place_edge`/`place_edge_affordance` and everything else
 // `readCurrentScene` needs. This pins the fix: Play's manifest, run through
 // the REAL `buildSubscribeSet`, must resolve to the same shape the default
 // (no-manifest) union produces, plus the watch buffer's own tables.
@@ -799,8 +798,8 @@ describe("openPlaySession — subscribed tables (#3487 regression, sk-jay0.1.1.1
 			expect(set).toContain("world_time");
 			// The scene reader's own required tables (`core/readers/scene.ts`) —
 			// the exact set #3487's narrowed manifest dropped.
-			expect(set).toContain("visible_place_node");
-			expect(set).toContain("visible_place_edge");
+			expect(set).toContain("place_node");
+			expect(set).toContain("place_edge");
 			expect(set).toContain("place_edge_affordance");
 			// Matches the no-manifest default exactly, i.e. Play is no longer
 			// narrower than every other `openSession` caller.
@@ -817,7 +816,7 @@ describe("openPlaySession — subscribed tables (#3487 regression, sk-jay0.1.1.1
 // `live.session.currentWorldTick()` — a synchronous accessor over the
 // already-subscribed `world_time` cache (world_time is in `CONNECTION_
 // BASELINE`, so every session subscribes it regardless of readerManifests;
-// see `packages/spellkave-sdk/src/reader-manifest.ts` and its own
+// see `packages/spellkave-world-client/src/reader-manifest.ts` and its own
 // `buildSubscribeSet` tests) — never `latestTick()` below, and never a new
 // `readView()` call.
 describe("openPlaySession — world tick (sk-jay0.1.1.14)", () => {
@@ -833,8 +832,8 @@ describe("openPlaySession — world tick (sk-jay0.1.1.14)", () => {
 			session: {
 				conn: {
 					db: {
-						visible_entity_tag: { iter: () => [] },
-						visible_entity_tag_coverage: {
+						entity_tag: { iter: () => [] },
+						entity_tag_coverage: {
 							iter: () => [{ status: "complete", projectionVersion: 1 }],
 						},
 					},
@@ -932,7 +931,7 @@ describe("openPlaySession — world tick (sk-jay0.1.1.14)", () => {
 // Shapes below mirror the real dispatched-receipt envelope both
 // `spellkave_move` and `spellkave_manipulate` answer with
 // (`packages/spellkave-tool-player/src/tools.ts`'s `dispatchMovementByEdge`/
-// act dispatch, `packages/spellkave-sdk/src/core/reducers/r_move.ts` for the
+// act dispatch, `packages/spellkave-world-client/src/core/reducers/r_move.ts` for the
 // movement-specific fields) — trimmed to what these mappers read
 // (sk-jay0.1.7 item 1).
 
@@ -949,8 +948,8 @@ describe("messageForMove", () => {
 						status: "success",
 						actor_id: "7",
 						edge_id: "e1",
-						from_node: "inn/common_room",
-						to_node: "inn/cellar",
+						from_node_id: "inn/common_room",
+						to_node_id: "inn/cellar",
 					},
 				},
 				observation: "Barrels, damp stone, and a scuffle of claws in the dark.",
@@ -971,8 +970,8 @@ describe("messageForMove", () => {
 						status: "success",
 						actor_id: "7",
 						edge_id: "e2",
-						from_node: "inn/common_room",
-						to_node: "inn/bar",
+						from_node_id: "inn/common_room",
+						to_node_id: "inn/bar",
 					},
 				},
 				observation: null,
@@ -995,8 +994,8 @@ describe("messageForMove", () => {
 						status: "rejected",
 						actor_id: "7",
 						edge_id: "e3",
-						from_node: "inn/common_room",
-						to_node: "inn/foyer",
+						from_node_id: "inn/common_room",
+						to_node_id: "inn/foyer",
 						reason: "r_move rejected by server",
 						failure_detail: "Something stands at the threshold; the way is barred.",
 					},
@@ -1019,7 +1018,7 @@ describe("messageForMove", () => {
 						status: "rejected",
 						actor_id: "7",
 						edge_id: "e5",
-						to_node: "tomb/crypt",
+						to_node_id: "tomb/crypt",
 						reason: "r_move rejected by server",
 						failure_detail:
 							'channel=srd/economy_channel/movement;{"reason":"action_budget_exhausted","channel":"srd/economy_channel/movement","spent_ms":5002,"pool_ms":6000}',
@@ -1073,8 +1072,8 @@ describe("messageForMove", () => {
 						status: "rejected",
 						actor_id: "7",
 						edge_id: "e4",
-						from_node: "inn/common_room",
-						to_node: "inn/foyer",
+						from_node_id: "inn/common_room",
+						to_node_id: "inn/foyer",
 						reason: "r_move rejected by server",
 					},
 				},
@@ -1162,8 +1161,8 @@ describe("moveRefusal / actRefusal: the raw code + failure_detail behind a rejec
 						status: "rejected",
 						actor_id: "7",
 						edge_id: "e3",
-						from_node: "inn/common_room",
-						to_node: "inn/foyer",
+						from_node_id: "inn/common_room",
+						to_node_id: "inn/foyer",
 						reason: "r_move rejected by server",
 						failure_detail: "Something stands at the threshold; the way is barred.",
 					},
@@ -1206,7 +1205,7 @@ describe("moveRefusal / actRefusal: the raw code + failure_detail behind a rejec
 					verb_class: "movement",
 					handle: "h:1",
 					outcome: "accepted",
-					move: { status: "success", actor_id: "7", edge_id: "e1", to_node: "inn/bar" },
+					move: { status: "success", actor_id: "7", edge_id: "e1", to_node_id: "inn/bar" },
 				},
 				observation: null,
 			},
@@ -1677,7 +1676,7 @@ describe("openPlaySession — event names are resolved at ingest (sk-jay0.1.8.96
 				},
 				{
 					kind: "self_condition_changed",
-					condition_id: "dm/creation/pending/name",
+					condition_definition_id: "dm/creation/pending/name",
 					applied: false,
 					source_entity_id: null,
 					observed_at_tick: 40,

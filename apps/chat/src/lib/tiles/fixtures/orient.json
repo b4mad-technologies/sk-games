@@ -7,7 +7,7 @@
 		"selfSummary": {
 			"actor_id": "hero-1",
 			"entity_name": "Regdar",
-			"current_node_id": "kavemouth/inn/loft",
+			"place_node_id": "kavemouth/inn/loft",
 			"state_count": 2,
 			"appearance": "",
 			"backstory": "",

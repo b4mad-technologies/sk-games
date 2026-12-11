@@ -220,7 +220,7 @@
 			</div>
 			<Gap
 				title="Cards need a creation catalog (blurb, facts, art per option). Today the client gets labels and response refs per prompt only."
-				where="visible_manipulation_prompt · crates/spellkave-validate/src/dm_duties.rs:779"
+				where="manipulation_prompt · crates/spellkave-validate/src/dm_duties.rs:779"
 			/>
 		{:else if current === "background" || current === "species"}
 			{@const options = current === "background" ? backgrounds : species}

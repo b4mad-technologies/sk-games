@@ -20,7 +20,7 @@ that file first.
 
 `src/lib/play-session.ts` is the page's only seam to the world, and it is the
 same seam the MCP gateway and the Pi extension use. `world_time` is always
-subscribed — it is in `@spellkave/sdk`'s `CONNECTION_BASELINE`, unioned into
+subscribed — it is in `@spellkave/world-client`'s `CONNECTION_BASELINE`, unioned into
 every session's subscribe set regardless of `readerManifests` — so the seal
 cluster's live tick readout (sk-jay0.1.1.14, `App.svelte`'s `sealButton`
 snippet and `@spellkave/ui`'s `DockTick`) reads
@@ -38,11 +38,11 @@ artifact over `view.events`/
 actually ticked — #3487's root cause; keep using it to stamp trail entries,
 just not to answer "is the world alive").
 
-- `openSession` from `@spellkave/session` opens the connection, resolves the
+- `openSession` from `@spellkave/host` opens the connection, resolves the
   controlled actor, builds the one `ActorClient` (with `successOnProvenance`)
   and waits for the actor-scoped factual context to become ready.
 - `createLiveBrowserRoleTools` binds `createPlayerFacingTools` /
-  `createDmExtensionTools` from `@spellkave/tool-player` over that session —
+  `createDmExtensionTools` from `@spellkave/play-tools` over that session —
   the registry the gateway serves as `spellkave_*` tools.
 - `session.worldEvents` is the world-event cursor Pi and the daemon drain;
   `speech_heard` feeds the dialogue, the rest the chronicle.
@@ -70,7 +70,10 @@ to reach for `snapshotDb`.
   Assets and HTTP calls use the current session token. SpacetimeDB checks the
   JWT only when a socket opens, so a renewal for the same issuer/subject keeps
   the open world connection and only swaps the bearer for later HTTP calls and
-  the next connect (sk-jay0.1.24). A lapsed access token whose refresh grant is
+  the next connect (sk-jay0.1.24). The SDK itself ends a connection when the
+  token it was opened with expires (`openSession` bounds it by the JWT `exp`);
+  that reaches the app as a dropped socket and takes the reconnect path below.
+  A lapsed access token whose refresh grant is
   still renewable (a throttled hidden tab) keeps the session and view while
   renewal runs; only a sign-out (rejected/missing grant, Web Lock denial, or
   the login site's `sk_signed_in` marker cookie vanishing after this tab saw it)
@@ -122,8 +125,8 @@ to reach for `snapshotDb`.
   the per-seat release route. `App.seats.test.ts` covers the choice, the
   switch and the claim.
 - Only what the PLAYER tools answer may shape the player view (they read the
-  actor-visible `visible_*` projections). No operator catalog, raw world
-  table, or god-view fallback.
+  actor-visible projections the world serves). No operator catalog, no
+  god-view fallback.
 - Public reference links are a display-only reading aid, not world-derived
   facts: Play may load the static `/compendium/docs/references.json`
   vocabulary from the configured docs origin and annotate matching prose.

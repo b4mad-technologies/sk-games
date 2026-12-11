@@ -1,11 +1,11 @@
 /**
  * Browser world session for seats + occupancy (no SVG map rows).
- * "My seat" fly-to uses visible_actor_spatial_location → Overpass lat/lon.
+ * "My seat" fly-to uses actor_spatial_location → Overpass lat/lon.
  * Observer overlay is identity-shaped visible_* on this same connection.
  */
 
 import type { ActorPlace } from "@spellkave/map-canvas";
-import type { SnapshotDb } from "@spellkave/sdk";
+import type { SnapshotDb } from "@spellkave/world-client";
 import {
 	connect,
 	readActorIdentityBindings,
@@ -15,8 +15,8 @@ import {
 	WATCH_BUFFER_REQUIRED_TABLES,
 	WatchBuffer,
 	watchOverlayAdmitted,
-} from "@spellkave/sdk";
-import { readSeatsRequiredTables } from "@spellkave/sdk/readers";
+} from "@spellkave/world-client";
+import { readSeatsRequiredTables } from "@spellkave/world-client/readers";
 import { playConnectUrl, yieldToBrowser } from "./play";
 import { annotateSeats, type PlaySeat } from "./seats";
 
@@ -54,7 +54,7 @@ export interface WorldClientDeps {
 }
 
 export function projectActorPlaces(db: SnapshotDb): ActorPlace[] {
-	const handle = db.visible_actor_spatial_location;
+	const handle = db.actor_spatial_location;
 	if (!handle) return [];
 	const out: ActorPlace[] = [];
 	for (const row of handle.iter() as Iterable<Record<string, unknown>>) {
@@ -78,9 +78,9 @@ export function projectActorPlaces(db: SnapshotDb): ActorPlace[] {
 
 export const WORLD_SEAT_READER_MANIFESTS = [
 	{ requiredTables: [...readSeatsRequiredTables] },
-	{ requiredTables: ["visible_actor_identity", "actor", "world_time"] as const },
-	{ requiredTables: ["visible_actor_spatial_location"] as const },
-	{ requiredTables: ["visible_capability"] as const },
+	{ requiredTables: ["actor_identity", "actor", "world_time"] as const },
+	{ requiredTables: ["actor_spatial_location"] as const },
+	{ requiredTables: ["capability"] as const },
 ] as const;
 
 export const WORLD_WATCH_READER_MANIFESTS = [
@@ -136,16 +136,14 @@ function asSnapshot(db: object): SnapshotDb {
 	return {
 		...record,
 		seat: record.seat,
-		visible_actor_identity: record.visible_actor_identity ?? record.visibleActorIdentity,
-		visible_actor_spatial_location:
-			record.visible_actor_spatial_location ?? record.visibleActorSpatialLocation,
-		visible_entity_tag: record.visible_entity_tag ?? record.visibleEntityTag,
-		visible_entity_tag_coverage:
-			record.visible_entity_tag_coverage ?? record.visibleEntityTagCoverage,
-		visible_object_state: record.visible_object_state ?? record.visibleObjectState,
-		visible_target_condition: record.visible_target_condition ?? record.visibleTargetCondition,
-		visible_world_event: record.visible_world_event ?? record.visibleWorldEvent,
-		visible_capability: record.visible_capability ?? record.visibleCapability,
+		actor_identity: record.actor_identity ?? record.actorIdentity,
+		actor_spatial_location: record.actor_spatial_location ?? record.actorSpatialLocation,
+		entity_tag: record.entity_tag ?? record.entityTag,
+		entity_tag_coverage: record.entity_tag_coverage ?? record.entityTagCoverage,
+		object_state: record.object_state ?? record.objectState,
+		target_condition: record.target_condition ?? record.targetCondition,
+		world_event: record.world_event ?? record.worldEvent,
+		capability: record.capability,
 	};
 }
 

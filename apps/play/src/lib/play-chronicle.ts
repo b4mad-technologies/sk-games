@@ -2,7 +2,7 @@ import {
 	renderWorldEventLine,
 	type WorldEvent,
 	type WorldEventFanout,
-} from "@spellkave/tool-runtime";
+} from "@spellkave/tool-contracts/runtime";
 import {
 	type ChronicleFilterChip,
 	chronicleKindRule,
@@ -321,7 +321,7 @@ export const PLAY_CHRONICLE_LIMIT = 40;
  * core/condition/controlled."). */
 function isConditionEvent(
 	event: WorldEvent,
-): event is Extract<WorldEvent, { condition_id: string }> {
+): event is Extract<WorldEvent, { condition_definition_id: string }> {
 	return event.kind === "self_condition_changed" || event.kind === "dealt_condition";
 }
 
@@ -341,7 +341,7 @@ export function playChronicleEntry(
 	seq: number,
 	context: ChronicleNameContext = NO_NAME_CONTEXT,
 ): PlayChronicleEntry | null {
-	if (isConditionEvent(event) && isDmInternalCondition(event.condition_id)) return null;
+	if (isConditionEvent(event) && isDmInternalCondition(event.condition_definition_id)) return null;
 	const rendered = renderWorldEventLine(event);
 	const stripped = rendered.startsWith("🌍 ") ? rendered.slice("🌍 ".length) : rendered;
 	// The shared renderer prints an unlabelled trace's authored kind verbatim
@@ -416,14 +416,14 @@ function fieldsFromEvent(
 			};
 		case "self_condition_changed":
 			return {
-				conditionId: event.condition_id,
+				conditionId: event.condition_definition_id,
 				applied: event.applied,
 				sourceEntityId: event.source_entity_id,
 			};
 		case "dealt_condition":
 			return {
 				targetName: event.target_name,
-				conditionId: event.condition_id,
+				conditionId: event.condition_definition_id,
 				applied: event.applied,
 				sourceEntityId: event.source_entity_id,
 			};
@@ -499,7 +499,7 @@ function namesSomeoneElse(
  * hit of the same tick caused must stay after that hit ("prone", second
  * blow, "unconscious"), never be pulled up to the first condition line.
  *
- * That order is the SDK's (`computeNewEvents`, `@spellkave/sdk`'s world-event
+ * That order is the SDK's (`computeNewEvents`, `@spellkave/world-client`'s world-event
  * builder), which since 2026-11-12 delivers the resource and condition rows
  * of one drain oldest first by event id: the lead is the row the world wrote
  * first. Play neither sorts nor reverses a drain.

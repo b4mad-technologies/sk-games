@@ -2061,7 +2061,7 @@ describe("play App (smoke)", () => {
 
 	describe("the outcome line belongs to the dock in Talk (round 3, sk-jay0.1.8)", () => {
 		// `PlaySessionHandle.act` only ever resolves to an already-rendered
-		// string (`messageForAct`, `@spellkave/tool-runtime`) — the real
+		// string (`messageForAct`, `@spellkave/tool-contracts/runtime`) — the real
 		// `classifyActResult(result).kind` is computed and recorded onto
 		// `playTrail` (`recordAct`, `play-session.ts`) before the caller ever
 		// sees it, then discarded. `App.svelte` reads that same trail entry

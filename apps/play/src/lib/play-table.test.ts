@@ -1,4 +1,4 @@
-import type { WorldEvent } from "@spellkave/tool-runtime";
+import type { WorldEvent } from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 import { downedHeroView } from "../playground/fixtures";
 import {
@@ -1872,14 +1872,14 @@ describe("exploreStreamFromView: one chronology for Explore (Table design note)"
 		it("never surfaces a DM-internal condition change, through the real event→PlayChronicleEntry pipeline", () => {
 			const dmInternal: WorldEvent = {
 				kind: "self_condition_changed",
-				condition_id: "core/condition/controlled",
+				condition_definition_id: "core/condition/controlled",
 				applied: true,
 				source_entity_id: null,
 				observed_at_tick: 7,
 			};
 			const playerFacing: WorldEvent = {
 				kind: "self_condition_changed",
-				condition_id: "srd/condition/prone",
+				condition_definition_id: "srd/condition/prone",
 				applied: true,
 				source_entity_id: null,
 				observed_at_tick: 8,
@@ -1930,7 +1930,7 @@ describe("exploreStreamFromView: one chronology for Explore (Table design note)"
 				},
 				{
 					kind: "self_condition_changed",
-					condition_id: "dm/creation/pending/name",
+					condition_definition_id: "dm/creation/pending/name",
 					applied: false,
 					source_entity_id: null,
 					observed_at_tick: 6,

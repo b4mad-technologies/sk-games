@@ -10,8 +10,8 @@ import {
 	type ManipulationActionDescriptor,
 	type ObservedContainerContents,
 	parseDialogueGuide,
-} from "@spellkave/sdk";
-import type { SpeechHeardEvent, WorldEvent } from "@spellkave/tool-runtime";
+} from "@spellkave/world-client";
+import type { WorldEvent } from "@spellkave/tool-contracts/runtime";
 import type { PlayChronicleEntry } from "./play-chronicle";
 import { channelLabel } from "./play-economy";
 import type { PlayOperation, PlayOperations } from "./play-operations";
@@ -533,7 +533,8 @@ export interface PlaySpeech {
 	 * only when present. The thread never issues per-line detail reads just
 	 * to enrich the display, and it never infers an addressee from prose.
 	 */
-	addressee?: number | null;
+	/** Decimal actor id. */
+	addressee?: string | null;
 	addresseeName?: string | null;
 	/** A legacy numbered choice. Empty world-authored text stays a neutral slot
 	 * label because the event does not identify the answered occurrence. */
@@ -653,7 +654,7 @@ function intFromState(row: Record<string, unknown>): number | undefined {
 	return undefined;
 }
 
-/** `event_channel_spend`/`visible_economy_channel_spend`'s `spent_ms` and
+/** `event_channel_spend`/`economy_channel_spend`'s `spent_ms` and
  * `window_start_ms` serialize as decimal strings on the wire (u64), like
  * every other tick/ms field this app reads — tolerate a bare number too
  * (a hand-built fixture) and default a missing/malformed field to `0`
@@ -820,7 +821,7 @@ export function heroFromSelfSummary(
 	hero.name = str(self, "entity_name") || actorId;
 	hero.appearance = str(self, "appearance");
 	hero.backstory = str(self, "backstory");
-	hero.placeId = str(self, "current_node_id") || null;
+	hero.placeId = str(self, "place_node_id") || null;
 	for (const row of items(self.vitals)) {
 		const id = str(row, "state_id");
 		if (id === "") continue;
@@ -1183,7 +1184,7 @@ export function sceneFromPayload(
  * `spellkave_scene`'s actor listing carries no species/creature signal today
  * (verified against a live recorded payload, `play-view.test.ts`): the SDK
  * reader's own actor detail is `{entity_id, name, faction, description,
- * appearance, conditions}` (`packages/spellkave-sdk/src/core/readers/
+ * appearance, conditions}` (`packages/spellkave-world-client/src/core/readers/
  * scene.ts`'s `actorTargets`), and the PLAYER tool's listing narrows that
  * further to `{handle, rev, kind, id, label, conditions?}`
  * (`packages/spellkave-tool-player/src/tools.ts`'s `sceneListItem`) — no
@@ -2209,15 +2210,11 @@ export function speechFromEvents(
 		};
 		if (slot !== undefined) line.choiceSlot = slot;
 		// Optional world-supplied addressee information is display-only.
-		const withAddressee = event as SpeechHeardEvent & {
-			addressee?: number | null;
-			addressee_name?: string | null;
-		};
-		if (withAddressee.addressee !== undefined && withAddressee.addressee !== null) {
-			line.addressee = withAddressee.addressee;
+		if (event.addressee !== undefined && event.addressee !== null) {
+			line.addressee = event.addressee;
 		}
-		if (typeof withAddressee.addressee_name === "string" && withAddressee.addressee_name !== "") {
-			line.addresseeName = withAddressee.addressee_name;
+		if (typeof event.addressee_name === "string" && event.addressee_name !== "") {
+			line.addresseeName = event.addressee_name;
 		}
 		lines.push(line);
 	}
@@ -2389,7 +2386,10 @@ export function speechFromTraceDetail(
 		mine: speakerId === selfActorId,
 	};
 	if (slot !== undefined) line.choiceSlot = slot;
-	if (typeof body?.addressee === "number") line.addressee = body.addressee;
+	// The authored payload is free JSON: the id may be written as a number.
+	const addressee = body?.addressee;
+	if (typeof addressee === "number" || (typeof addressee === "string" && addressee !== ""))
+		line.addressee = String(addressee);
 	return line;
 }
 

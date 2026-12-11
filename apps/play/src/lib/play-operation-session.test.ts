@@ -2,14 +2,14 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { openPlaySession } from "./play-session";
 
 const tools = vi.hoisted(() => new Map<string, { execute: ReturnType<typeof vi.fn> }>());
-vi.mock("@spellkave/session", () => ({
+vi.mock("@spellkave/host", () => ({
 	openSession: async () => ({
 		actorId: "1",
 		session: {
 			conn: {
 				db: {
-					visible_entity_tag: { iter: () => [] },
-					visible_entity_tag_coverage: {
+					entity_tag: { iter: () => [] },
+					entity_tag_coverage: {
 						iter: () => [{ status: "complete", projectionVersion: 1 }],
 					},
 				},

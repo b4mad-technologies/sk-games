@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type IntentInputValues, utteranceFromInputValues } from "@spellkave/sdk";
+	import { type IntentInputValues, utteranceFromInputValues } from "@spellkave/world-client";
 	import type { DockHotbarUrgent, InfoCardData } from "@spellkave/ui";
 	import { Button, InfoCardProvider, InfoLink } from "@spellkave/ui";
 	import {

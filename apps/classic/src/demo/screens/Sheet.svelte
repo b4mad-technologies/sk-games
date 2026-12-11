@@ -50,7 +50,7 @@
 				{#if src}<img class="cm-pixel item-art" {src} alt="" />{/if}
 			{/snippet}
 		</Pack>
-		<Gap title="No paper-doll: equipment slots are readable, but there is no slot layout widget." where="visible_entity_equipment_slot" />
+		<Gap title="No paper-doll: equipment slots are readable, but there is no slot layout widget." where="entity_equipment_slot" />
 	</section>
 
 	<section class="col">
@@ -76,7 +76,7 @@
 				<p class="cm-muted">This hero knows no spells.</p>
 			{/each}
 		</div>
-		<Gap title="No spell list or slot widget, and no dedicated spell read was found; slots may arrive as plain state rows (not verified)." where="packages/spellkave-sdk/src/core/readers/self.ts" />
+		<Gap title="No spell list or slot widget, and no dedicated spell read was found; slots may arrive as plain state rows (not verified)." where="packages/spellkave-world-client/src/core/readers/self.ts" />
 		<Gap title="No maximum hit points: the world reports current HP only." where="packages/spellkave-ui-widgets/src/types.ts:95-109" />
 	</section>
 </div>

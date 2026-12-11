@@ -187,7 +187,7 @@
 				<Input bind:value={words} placeholder="Say something in your own words…" />
 				<Button type="submit" variant="outline">Say</Button>
 			</form>
-			<Gap title="Free speech stays typed: NPCs answer words, and some actions take their input from what is said." where="packages/spellkave-sdk/src/core/readers/affordance_input.ts:30-35" />
+			<Gap title="Free speech stays typed: NPCs answer words, and some actions take their input from what is said." where="packages/spellkave-world-client/src/core/readers/affordance_input.ts:30-35" />
 		</div>
 	</section>
 </div>

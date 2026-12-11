@@ -39,7 +39,7 @@ import type { PlayTrailEntry } from "./play-trail";
 /**
  * Mirrors `packages/spellkave-mcp/src/feedback-constants.ts`. Duplicated
  * rather than imported: that package is a Node gateway (`node:crypto`,
- * `@spellkave/session/node`) and importing its index into a browser bundle
+ * `@spellkave/host/node`) and importing its index into a browser bundle
  * risks dragging server-only code along with it — the same reason
  * `feedback-constants.ts` keeps zero imports of its own inside that package.
  * Only the three fields the wire contract accepts are duplicated here.

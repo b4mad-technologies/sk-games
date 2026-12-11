@@ -1,6 +1,6 @@
 <script lang="ts">
 	import config from "virtual:classic-dev-local";
-	import { utteranceFromInputValues } from "@spellkave/sdk";
+	import { utteranceFromInputValues } from "@spellkave/world-client";
 	// The gap test: the classic world view on a real, locally staged world.
 	//
 	// It uses apps/play's own session library unchanged (`openPlaySession`,
@@ -69,6 +69,8 @@
 			url: config.url,
 			db: config.db,
 			token: config.token,
+			// A local node's credential may carry no `exp` of its own.
+			leaseExpiresAt: Date.now() + 86_400_000,
 			actorId: config.actorId,
 			authorizedToolRoles: ["PLAYER"],
 			// The area map is a way to travel here, so it shows every floor.

@@ -1,4 +1,4 @@
-import type { WatchActor, WatchItem } from "@spellkave/sdk";
+import type { WatchActor, WatchItem } from "@spellkave/world-client";
 import { describe, expect, it } from "vitest";
 import {
 	carriedFromWatch,

@@ -1,5 +1,5 @@
 /**
- * The Play page's one seam to the world: `openSession` from `@spellkave/session`
+ * The Play page's one seam to the world: `openSession` from `@spellkave/host`
  * (the same connect + actor-resolve + factual-context bootstrap the Pi
  * extension and the session daemon use), the PLAYER tool registry bound over
  * that session (the same `createPlayerFacingTools` the MCP gateway serves),
@@ -29,8 +29,8 @@ import {
 	WATCH_BUFFER_REQUIRED_TABLES,
 	WatchBuffer,
 	watchOverlayAdmitted,
-} from "@spellkave/sdk";
-import { openSession, PLAY_CONNECT_PHASE_TIMEOUT_MS, type SessionPhase } from "@spellkave/session";
+} from "@spellkave/world-client";
+import { openSession, PLAY_CONNECT_PHASE_TIMEOUT_MS, type SessionPhase } from "@spellkave/host";
 import {
 	SPELLKAVE_COMMUNICATE_TOOL,
 	SPELLKAVE_END_TURN_TOOL,
@@ -54,14 +54,14 @@ import {
 	SPELLKAVE_TRACES_TOOL,
 	type ToolRole,
 } from "@spellkave/tool-contracts";
-import { describeRefusal } from "@spellkave/tool-player";
+import { describeRefusal } from "@spellkave/play-tools";
 import {
 	classifyActResult,
 	type DomainDeltaNote,
 	renderActResultLine,
 	type WorldDeltas,
 	type WorldEvent,
-} from "@spellkave/tool-runtime";
+} from "@spellkave/tool-contracts/runtime";
 import { type BrowserRoleToolSet, createLiveBrowserRoleTools } from "./browser-role-tools";
 import { createShapeDiagnosticSink } from "./contract-shape";
 import { occupancyFromWatch, type PlayMapWatch, placesFromWatch } from "./map-watch";
@@ -351,6 +351,12 @@ export interface OpenPlaySessionArgs {
 	url: string;
 	db: string;
 	token: string;
+	/**
+	 * Host deadline for the token, in epoch milliseconds. The SDK ends the
+	 * connection at the earlier of this and the token's own `exp`, and refuses
+	 * a token that has neither. A drop at that deadline reaches `onDisconnect`.
+	 */
+	leaseExpiresAt?: number;
 	actorId: string;
 	authorizedToolRoles: readonly ToolRole[];
 	/**
@@ -379,7 +385,7 @@ export interface OpenPlaySessionArgs {
 	 * once right after connect and again on every `world_time` cache mutation
 	 * — a cheap synchronous read off the already-subscribed live cache
 	 * (`world_time` is in `CONNECTION_BASELINE`, so every session subscribes
-	 * it regardless of `readerManifests`; see `packages/spellkave-sdk/src/
+	 * it regardless of `readerManifests`; see `packages/spellkave-world-client/src/
 	 * reader-manifest.ts`), never a new `readView()` call. Omit in tests that
 	 * do not render the readout.
 	 */
@@ -420,7 +426,7 @@ export function latestTick(view: Pick<PlayView, "events" | "speech">): number {
 }
 
 /** `world_deltas` piggybacked on a dispatched tool receipt (ADR-0083 Stage 2,
- * `@spellkave/tool-runtime`'s `appendWorldDeltas`), when the host attributed
+ * `@spellkave/tool-contracts/runtime`'s `appendWorldDeltas`), when the host attributed
  * this call's own consequences to it. */
 function worldDeltasFrom(result: unknown): WorldDeltas | null {
 	const details = toolDetails(result);
@@ -496,8 +502,8 @@ export function messageForAct(result: unknown): string {
 	return (deltas === null ? null : summarizeWorldDeltas(deltas)) ?? renderActResultLine(classified);
 }
 
-/** `receipt.move.to_node`, the same slimmed movement receipt
- * `dispatchMovementByEdge` (`@spellkave/tool-player`) attaches — the one
+/** `receipt.move.to_node_id`, the same slimmed movement receipt
+ * `dispatchMovementByEdge` (`@spellkave/play-tools`) attaches — the one
  * place a destination id survives when there is no authored arrival prose. */
 function moveReceipt(result: unknown): Record<string, unknown> | null {
 	const details = toolDetails(result);
@@ -507,7 +513,7 @@ function moveReceipt(result: unknown): Record<string, unknown> | null {
 
 function moveDestination(result: unknown): string {
 	const move = moveReceipt(result);
-	const toNode = move !== null && typeof move.to_node === "string" ? move.to_node : "";
+	const toNode = move !== null && typeof move.to_node_id === "string" ? move.to_node_id : "";
 	return toNode === "" ? "" : humaniseNodeId(toNode);
 }
 
@@ -515,7 +521,7 @@ function moveDestination(result: unknown): string {
  * receipt's `manipulate`/`communicate`/`sense` nested verb result
  * (`VERB_KEYS`, `@spellkave/world-events`'s `act-result.ts`) — movement's own
  * nested key is `move`, so a REJECTED move's specific reason (the kernel's
- * `r_move`, `packages/spellkave-sdk/src/core/reducers/r_move.ts`, attaches it
+ * `r_move`, `packages/spellkave-world-client/src/core/reducers/r_move.ts`, attaches it
  * at `failure_detail`/`reason` on that nested object) never reaches
  * `renderActResultLine`, which falls back to a generic "The world refused."
  * Read the move-shaped reason directly instead. */
@@ -571,7 +577,7 @@ function moveRejectionMessage(result: unknown): string | null {
  * `spellkave_move` answers with the SAME dispatched-receipt envelope an act
  * does (`receipt.outcome`, `observation`/`observation_gap`) — read it the
  * same way instead of guessing at fields the tool never sends
- * (`details.status`/`details.receipt.to_node` do not exist on the real
+ * (`details.status`/`details.receipt.to_node_id` do not exist on the real
  * payload; sk-jay0.1.7 item 1, "a successful move prints 'The world did not
  * accept that move.'"). A refusal names the world's own reason; a crossed
  * graph boundary or a promoted long walk carries authored prose
@@ -686,14 +692,15 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 			},
 			{
 				token: args.token,
-				// `buildSubscribeSet` (`packages/spellkave-sdk/src/connection.ts`)
+				...(args.leaseExpiresAt === undefined ? {} : { leaseExpiresAt: args.leaseExpiresAt }),
+				// `buildSubscribeSet` (`packages/spellkave-world-client/src/connection.ts`)
 				// treats ANY supplied `readerManifests` as a total REPLACEMENT of
 				// its own default reader-scoped union, never an addition to it —
 				// passing only `WATCH_BUFFER_REQUIRED_TABLES` here (as this line
 				// once did) silently narrowed Play's whole subscription to just
 				// those tables plus `CONNECTION_BASELINE`, dropping
-				// `visible_place_node`/`visible_place_edge`/`place_edge_affordance`
-				// and everything else `readCurrentScene` (`@spellkave/sdk`'s
+				// `place_node`/`place_edge`/`place_edge_affordance`
+				// and everything else `readCurrentScene` (`@spellkave/world-client`'s
 				// `scene.ts`) needs — the actual root cause of #3487's permanently
 				// empty scene for every actor, not a "quiet actor" artifact.
 				// `defaultReaderManifest()` restores the same union every OTHER
@@ -825,7 +832,7 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 		// dedicated, cheap `onUpdate` listener rather than piggybacking on
 		// `schedule()`/`readView()` below — `live.session.currentWorldTick()` is
 		// a synchronous read off the already-subscribed cache
-		// (`SpellkaveSession.currentWorldTick`, `packages/spellkave-sdk/src/
+		// (`SpellkaveSession.currentWorldTick`, `packages/spellkave-world-client/src/
 		// connection.ts`), so this never triggers the multi-tool `readView`
 		// refresh cycle just to keep a number in the corner honest. Filtered to
 		// `world_time` mutations (plus the initial `CACHE_APPLIED_MARKER` apply)
@@ -1103,7 +1110,7 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 			if (view !== null) publishView({ ...view, occupantDetail });
 			const detailPayload = await execute(SPELLKAVE_SCENE_DETAIL_TOOL, {
 				...("targetRef" in occupant
-					? { target_id: occupant.targetRef }
+					? { target_ref: occupant.targetRef }
 					: { handle: occupant.handle, rev: occupant.rev }),
 			});
 			if (closed || seq !== occupantSelectionSeq) return;
@@ -1609,8 +1616,11 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 					...argsJsonInputValues,
 					...(trimmed === "" ? {} : { dispatch_text: trimmed }),
 					...(participantContext === undefined ? {} : { participant_context: participantContext }),
-					...(semanticContext === undefined ? {} : { semantic_context: semanticContext }),
 				});
+				// The tools address a prompt answer by occurrence alone and build the
+				// semantic context themselves; they refuse it inside `args_json`.
+				const promptAnswer =
+					semanticContext === undefined ? {} : { occurrence_id: semanticContext.occurrence_id };
 				const draft: IntentDraft | undefined =
 					action.verb === "sensing"
 						? undefined
@@ -1655,9 +1665,6 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 								...(draft.participant_context === undefined
 									? {}
 									: { participant_context: draft.participant_context }),
-								...(draft.semantic_context === undefined
-									? {}
-									: { semantic_context: draft.semantic_context }),
 							});
 				if (attempt !== undefined && attempt.status !== "not_assessed")
 					throw new PlayAttemptBlockedError(composerErrorMessage(attempt));
@@ -1699,16 +1706,18 @@ export async function openPlaySession(args: OpenPlaySessionArgs): Promise<PlaySe
 						? { query_kind: action.descriptor, visibility: action.senseVisibility ?? "Local" }
 						: action.verb === "communicate"
 							? {
-									target_id: action.targetRef,
-									speech_act_id: action.descriptor,
-									...(trimmed === "" ? {} : { utterance: trimmed }),
+									target_ref: action.targetRef,
+									action_id: action.descriptor,
+									...(trimmed === "" ? {} : { dispatch_text: trimmed }),
 									args_json: sharedAttempt?.draft.args_json,
+									...promptAnswer,
 								}
 							: attempt !== undefined
 								? {
-										target_id: attempt.target_ref,
+										target_ref: attempt.target_ref,
 										action_id: attempt.action_id,
 										args_json: attempt.args_json,
+										...promptAnswer,
 										...(attempt.participant_context === undefined
 											? {}
 											: { participant_context: attempt.participant_context }),

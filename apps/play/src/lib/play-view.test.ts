@@ -1,4 +1,4 @@
-import type { WorldEvent } from "@spellkave/tool-runtime";
+import type { WorldEvent } from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 import type { PlaySpeech } from "./play-view";
 import {
@@ -725,7 +725,7 @@ const selfSummary = {
 			entity_name: "Creation Candidate",
 			appearance: "",
 			backstory: "",
-			current_node_id: "kavemouth/creation_limbo/station",
+			place_node_id: "kavemouth/creation_limbo/station",
 			// `self_summary`'s own compact re-surfacing of `readSelfIdentity`
 			// (packages/spellkave-tool-player/src/tools.ts's `selfSummaryToolDef`,
 			// "identity: boundedCollection(...)"): tag + catalog prefix, no
@@ -1245,9 +1245,9 @@ describe("play view mappers", () => {
 	// staged world was available in this session): `spellkave_self_states`'s
 	// row shape is `queryPage`'s `QueryEnvelope` (packages/spellkave-tool-
 	// contracts/src/query-protocol.ts) wrapping `ActorStateEntry`
-	// (`state_id`/`display_name`/`value`, packages/spellkave-sdk/src/core/
+	// (`state_id`/`display_name`/`value`, packages/spellkave-world-client/src/core/
 	// readers/actor_states.ts) for `kind: "state"`, or `CompactSelfCapability`
-	// (`capability_id`/`display_name`/`source`, packages/spellkave-sdk/src/
+	// (`capability_id`/`display_name`/`source`, packages/spellkave-world-client/src/
 	// core/readers/self_capabilities.ts) for `kind: "capability"`.
 	it("reads the six abilities and Proficiency Bonus from spellkave_self_states(kind: state), computing modifiers from the reported score", () => {
 		const selfStates = {

@@ -9,7 +9,7 @@
  * (`DocsRowEntryView`), and everything Maps-specific happens here, in one
  * pure function with no Svelte and no DOM.
  */
-import type { WatchActor, WatchItem } from "@spellkave/sdk";
+import type { WatchActor, WatchItem } from "@spellkave/world-client";
 import type {
 	DocsReferenceGroup,
 	DocsRowEntryReference,
@@ -20,7 +20,7 @@ import { stateFieldView } from "./state-labels";
 import { carriedFromWatch, humanizePlaceNode, offMapNotice, slotLabel } from "./watch-view";
 
 /** The drawer's subject. `manifestRef` is the authored
- * `visible_manifest_authored_entity` ref when the caller knows it; the watch frame
+ * `manifest_authored_entity` ref when the caller knows it; the watch frame
  * does NOT carry it today (`WatchActor`/`WatchItem` have no def id — see
  * the discovered bead in this change's notes), so it is optional and the
  * ref falls back to `entity:<id>`. */

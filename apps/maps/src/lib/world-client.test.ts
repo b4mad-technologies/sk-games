@@ -1,4 +1,4 @@
-import { asActorId, asEntityId } from "@spellkave/sdk";
+import { asActorId, asEntityId } from "@spellkave/world-client";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -14,20 +14,18 @@ const BODY_ID = asEntityId("10");
 describe("world-client", () => {
 	it("connects seats and capability first; watch tables are a later top-up", () => {
 		const seats = WORLD_SEAT_READER_MANIFESTS.flatMap((m) => [...m.requiredTables]);
-		expect(seats).toContain("visible_actor_spatial_location");
-		expect(seats).toContain("visible_actor_identity");
-		expect(seats).toContain("visible_capability");
-		expect(seats).not.toContain("visible_object_state");
-		expect(seats).not.toContain("visible_world_event");
-		expect(WORLD_WATCH_TOPUP_TABLES).toContain("visible_object_state");
-		expect(WORLD_WATCH_TOPUP_TABLES).toContain("visible_world_event");
-		expect(WORLD_WATCH_TOPUP_TABLES.some((t) => String(t) === "world_event")).toBe(false);
-		expect(WORLD_WATCH_TOPUP_TABLES.some((t) => String(t) === "object_state")).toBe(false);
+		expect(seats).toContain("actor_spatial_location");
+		expect(seats).toContain("actor_identity");
+		expect(seats).toContain("capability");
+		expect(seats).not.toContain("object_state");
+		expect(seats).not.toContain("world_event");
+		expect(WORLD_WATCH_TOPUP_TABLES).toContain("object_state");
+		expect(WORLD_WATCH_TOPUP_TABLES).toContain("world_event");
 	});
 
 	it("projectActorPlaces normalizes camel/snake rows", () => {
 		const db = {
-			visible_actor_spatial_location: {
+			actor_spatial_location: {
 				iter: () => [
 					{ entityId: 1n, placeNodeId: "a/b" },
 					{ entity_id: "2", place_node_id: "c/d" },
@@ -142,8 +140,8 @@ describe("world-client", () => {
 			},
 		);
 		const tables = manifests.flatMap((m) => m.requiredTables);
-		expect(tables).toContain("visible_capability");
-		expect(tables).not.toContain("visible_object_state");
+		expect(tables).toContain("capability");
+		expect(tables).not.toContain("object_state");
 		expect(subscribe).not.toHaveBeenCalled();
 	});
 
@@ -172,14 +170,16 @@ describe("world-client", () => {
 					disconnect: vi.fn(),
 					conn: {
 						db: {
-							visible_entity_tag: { iter: () => [] },
-							visible_entity_tag_coverage: {
+							entity_tag: { iter: () => [] },
+							entity_tag_coverage: {
 								iter: () => [{ status: "complete", projectionVersion: 1 }],
 							},
 							actor: { iter: () => [{ actorId: 1n, currentBody: 7n }] },
-							visible_actor_identity: { iter: () => [{ actorId: 1n }] },
-							visible_capability: {
-								iter: () => [{ entityId: 7n, extentRef: "see-as", elevationClass: "internal" }],
+							actor_identity: { iter: () => [{ actorId: 1n }] },
+							capability: {
+								iter: () => [
+									{ entityId: 7n, extentRef: "see-as", elevationClass: { tag: "Internal" } },
+								],
 							},
 						},
 						reducers: {
@@ -197,11 +197,11 @@ describe("world-client", () => {
 		await handle.whenReady;
 		expect(subscribe).toHaveBeenCalled();
 		const queries = subscribe.mock.calls[0]?.[0] as string[];
-		expect(queries.some((q) => q.includes("visible_object_state"))).toBe(true);
-		expect(queries.some((q) => q.includes("visible_world_event"))).toBe(true);
-		expect(queries.some((q) => q.endsWith("visible_entity_tag"))).toBe(true);
-		expect(queries.some((q) => q.endsWith("visible_entity_tag_coverage"))).toBe(true);
+		expect(queries.some((q) => q.endsWith(" object_state"))).toBe(true);
+		expect(queries.some((q) => q.endsWith(" world_event"))).toBe(true);
+		expect(queries.some((q) => q.endsWith(" entity_tag"))).toBe(true);
+		expect(queries.some((q) => q.endsWith(" entity_tag_coverage"))).toBe(true);
 		expect(handle.watch.frameAtCursor()).toBeDefined();
-		expect(queries.some((q) => q.includes("visible_capability"))).toBe(false);
+		expect(queries.some((q) => q.endsWith(" capability"))).toBe(false);
 	});
 });

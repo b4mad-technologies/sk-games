@@ -25,6 +25,9 @@ import type { AccountGetResponse, ClaimSeatResponse, SeatBoardRow } from "./acco
 import { type OpenPlaySessionArgs, openPlaySession, type PlaySessionHandle } from "./play-session";
 import type { CatalogWorld } from "./world-catalog";
 
+/** How long a local credential is trusted before the page has to reconnect. */
+const DEV_LEASE_MS = 86_400_000;
+
 /** Resolved by `vite.config.ts` from a `just play-stage` profile. */
 export interface DevLocalConfig {
 	/** SpacetimeDB HTTP origin of the local node, e.g. http://127.0.0.1:7883 */
@@ -94,7 +97,7 @@ export function devLocalSession(config: DevLocalConfig): {
 		// MILLISECONDS since the epoch, matching `completeLogin` — `readSession`
 		// compares this against `Date.now()`, so a seconds-shaped value reads as
 		// expired and the app silently clears the session and fails closed.
-		expires_at: Date.now() + 86_400_000,
+		expires_at: Date.now() + DEV_LEASE_MS,
 		display_name: `${config.displayName} (local)`,
 	};
 }
@@ -135,6 +138,13 @@ export function devLocalProps(config: DevLocalConfig): {
 		seatsLoader: () => Promise.resolve([{ actor_id: config.actorId, claimed: true, mine: true }]),
 		seatClaimer: () => Promise.resolve({ seat }),
 		worldOpener: (args) =>
-			openPlaySession({ ...args, url: config.url, db: config.db, token: config.token }),
+			openPlaySession({
+				...args,
+				url: config.url,
+				db: config.db,
+				token: config.token,
+				// A local node's credential may carry no `exp` of its own.
+				leaseExpiresAt: Date.now() + DEV_LEASE_MS,
+			}),
 	};
 }
