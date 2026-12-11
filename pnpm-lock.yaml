@@ -5,15 +5,15 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@spellkave/agent-observability': file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz
-  '@spellkave/author-tools': file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz
-  '@spellkave/host': file:.sdk-candidates/spellkave-host-0.1.3.tgz
-  '@spellkave/play-tools': file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz
-  '@spellkave/tool-contracts': file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-  '@spellkave/world-client': file:.sdk-candidates/spellkave-world-client-0.1.3.tgz
-  '@spellkave/world-manifest': file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz
-  '@spellkave/world-map': file:.sdk-candidates/spellkave-world-map-0.1.3.tgz
-  '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+  '@spellkave/agent-observability': file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz
+  '@spellkave/author-tools': file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz
+  '@spellkave/host': file:.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz
+  '@spellkave/play-tools': file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz
+  '@spellkave/tool-contracts': file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+  '@spellkave/world-client': file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz
+  '@spellkave/world-manifest': file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz
+  '@spellkave/world-map': file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz
+  '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
   '@spellkave/ui': file:.tarballs/ui
   '@spellkave/ui-widgets': file:.tarballs/ui-widgets
   '@spellkave/authkit': file:.tarballs/authkit
@@ -62,8 +62,8 @@ importers:
         specifier: file:../../.tarballs/authkit
         version: file:.tarballs/authkit(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       '@spellkave/tool-contracts':
-        specifier: file:../../.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
       '@spellkave/ui':
         specifier: file:../../.tarballs/ui
         version: file:.tarballs/ui(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
@@ -126,8 +126,8 @@ importers:
         specifier: file:../../.tarballs/ui-widgets
         version: file:.tarballs/ui-widgets(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
       '@spellkave/world-client':
-        specifier: file:../../.sdk-candidates/spellkave-world-client-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
       bits-ui:
         specifier: 2.18.1
         version: 2.18.1(@internationalized/date@3.12.4)(svelte@5.59.1)
@@ -184,8 +184,8 @@ importers:
         specifier: file:../../.tarballs/ui-widgets
         version: file:.tarballs/ui-widgets(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
       '@spellkave/world-client':
-        specifier: file:../../.sdk-candidates/spellkave-world-client-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
       maplibre-gl:
         specifier: 6.4.1
         version: 6.4.1
@@ -236,26 +236,26 @@ importers:
         specifier: 0.4.1
         version: 0.4.1
       '@spellkave/agent-observability':
-        specifier: file:../../.sdk-candidates/spellkave-agent-observability-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz
       '@spellkave/authkit':
         specifier: file:../../.tarballs/authkit
         version: file:.tarballs/authkit(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       '@spellkave/author-tools':
-        specifier: file:../../.sdk-candidates/spellkave-author-tools-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz(svelte@5.59.1)
       '@spellkave/host':
-        specifier: file:../../.sdk-candidates/spellkave-host-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-host-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
       '@spellkave/map-canvas':
         specifier: file:../../.tarballs/map-canvas
         version: file:.tarballs/map-canvas(maplibre-gl@6.4.1)(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
       '@spellkave/play-tools':
-        specifier: file:../../.sdk-candidates/spellkave-play-tools-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
       '@spellkave/tool-contracts':
-        specifier: file:../../.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
       '@spellkave/ui':
         specifier: file:../../.tarballs/ui
         version: file:.tarballs/ui(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
@@ -263,8 +263,8 @@ importers:
         specifier: file:../../.tarballs/ui-widgets
         version: file:.tarballs/ui-widgets(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))
       '@spellkave/world-client':
-        specifier: file:../../.sdk-candidates/spellkave-world-client-0.1.3.tgz
-        version: file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
+        specifier: file:../../.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz
+        version: file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
       fzf:
         specifier: 0.5.2
         version: 0.5.2
@@ -1419,8 +1419,8 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@spellkave/agent-observability@file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz':
-    resolution: {integrity: sha512-EH4ww+D/8blqIXWORs+DkdwRtf3ruO7KeKz4aCPCvHHu3T3hhlA5z5EFM41hkiJJUJDktJZOJmJKfP8UKi88pA==, tarball: file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz}
+  '@spellkave/agent-observability@file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz':
+    resolution: {integrity: sha512-EH4ww+D/8blqIXWORs+DkdwRtf3ruO7KeKz4aCPCvHHu3T3hhlA5z5EFM41hkiJJUJDktJZOJmJKfP8UKi88pA==, tarball: file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz}
     version: 0.1.3
 
   '@spellkave/authkit@file:.tarballs/authkit':
@@ -1431,18 +1431,18 @@ packages:
       vite:
         optional: true
 
-  '@spellkave/author-tools@file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz':
-    resolution: {integrity: sha512-DTdFjhGdJaGQ6o3oFpxXdBtqdUVTwotWfZX0HVC4pwGkWXgjgFFzdYg+/tD0X6ZES3vcw0bcR1dT5Mr5d3uQCA==, tarball: file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz}
+  '@spellkave/author-tools@file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz':
+    resolution: {integrity: sha512-NBD1e2jSvbA27A6XNQmovBewd7I9MdDQdmrbAnbzFBj1RJxOFHu91L3o4Ty7L08idfCeR5WYlOC5CFm7zDQtXw==, tarball: file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz}
     version: 0.1.3
 
-  '@spellkave/authoring-wasm@3.0.0':
-    resolution: {integrity: sha512-J+ooA9fPOLkRBfW8Z0N7Wm1yGuT8apFTAqLCZfBveXNzkj0RBWopp863s3cXxc/+rs60x740MfcZaKmUMrAs1g==}
+  '@spellkave/authoring-wasm@3.1.0':
+    resolution: {integrity: sha512-tYyEIK7qOZXaMGxCXTvza9AP5g/12WhB2Jme42SBm1h6l+sGdiJ94znDb8ou3LAhjk7s36Y/9Uz57XQIcf8Haw==}
 
-  '@spellkave/bindings@3.0.0':
-    resolution: {integrity: sha512-yheq+im0xzNNDyFxDytbmZn1JSYzMION5VNRjpUh2vqIqAhNb4Gr7yreTZ0Sf2ik30m7RNb/bjXnMmIAJWgRLw==}
+  '@spellkave/bindings@3.1.0':
+    resolution: {integrity: sha512-00qpj2BN+rozKXLL9GGyeCH0tNtUgbg+Rn6FGfgywW7tTZZAiWAdkVRvgbN5uuCr/KVqgJfQYlHDjF0xZ3gYlA==}
 
-  '@spellkave/host@file:.sdk-candidates/spellkave-host-0.1.3.tgz':
-    resolution: {integrity: sha512-zvgsfdetsRazvtz5XtcJZFXIZifgRN7sxMCaBUiUHrE9Zv/dj3a0hVpIlSoq6s1ZqVUJJY1WgtnT4unasVl6FQ==, tarball: file:.sdk-candidates/spellkave-host-0.1.3.tgz}
+  '@spellkave/host@file:.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz':
+    resolution: {integrity: sha512-S1FsEKX4f64+6bEBE9woAQ5X2cTdn5A0vQPA8HwQkVrFzhhdig8InfuJpnxpg2ayVgyAYeF/9Xkcs9/XSrYBiA==, tarball: file:.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz}
     version: 0.1.3
     peerDependencies:
       typebox: 1.1.38
@@ -1453,14 +1453,14 @@ packages:
       maplibre-gl: ^6.4.1
       svelte: ^5.0.0
 
-  '@spellkave/play-tools@file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz':
-    resolution: {integrity: sha512-gar7YVKUA4R0EKUK2x0IjIj3WNS5ygQtXm8knW+uY/lVSWvdq2Ud0dG3EhYawh4CDdbwkd1QMPYmNAuR3CEuYw==, tarball: file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz}
+  '@spellkave/play-tools@file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz':
+    resolution: {integrity: sha512-gar7YVKUA4R0EKUK2x0IjIj3WNS5ygQtXm8knW+uY/lVSWvdq2Ud0dG3EhYawh4CDdbwkd1QMPYmNAuR3CEuYw==, tarball: file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz}
     version: 0.1.3
     peerDependencies:
       typebox: 1.1.38
 
-  '@spellkave/tool-contracts@file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz':
-    resolution: {integrity: sha512-gihoFh3+1Z5bxVVH4oxHZQwPTnlyNfFiH282NVrwkQ3g7FzcdDquz5CfFh5gPOWYJzGohwVadndOlN4DUt5oow==, tarball: file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz}
+  '@spellkave/tool-contracts@file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz':
+    resolution: {integrity: sha512-5ckCDQxHj6g92vgT6paVrKYh+FFZJbFwGOjVR1/0ncwvPesmIjrvVw422IAMG0zMr3Qe3bO4XJBiivodW0K2yg==, tarball: file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz}
     version: 0.1.3
 
   '@spellkave/ui-widgets@file:.tarballs/ui-widgets':
@@ -1482,19 +1482,19 @@ packages:
       vitest:
         optional: true
 
-  '@spellkave/validate-wasm@3.0.0':
-    resolution: {integrity: sha512-nZRrgjksxEEypUzCBR9vfvs421Z8SlFRxVh8LWwzyVWdfS++6u0DtDAaNCtmwkw9YFJkXEKApa0l+kgOzmrsRA==}
+  '@spellkave/validate-wasm@3.1.0':
+    resolution: {integrity: sha512-sJEV3rthRPJDsXZyYQxjn9PRIi1ofKv7NumQ+RrAk4TCxZuXKYU/AJOWk+/QzZdNqrAhJIkKdgq6xxmPcuk3QQ==}
 
-  '@spellkave/world-client@file:.sdk-candidates/spellkave-world-client-0.1.3.tgz':
-    resolution: {integrity: sha512-BfPP4CX1llDnWWFRJwP/RtwZLzV1h1UKsknzf7bamqh2ONGL/9m5hf9Y0on/VDYT+7UosMhIp6QwLKiwKQrihg==, tarball: file:.sdk-candidates/spellkave-world-client-0.1.3.tgz}
+  '@spellkave/world-client@file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz':
+    resolution: {integrity: sha512-uiuMP8nJ8DestTMSyOj5uly9xf+svYdvAU+TK+FbPvlciE74Zi8ROWgISdUvDLvZGKo8oPmJGe2+b4bfHMt7Bg==, tarball: file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz}
     version: 0.1.3
 
-  '@spellkave/world-manifest@file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz':
-    resolution: {integrity: sha512-wQpbOhuVE5BkUrh3SLjWWmbAdtJj3b+itdYiWv8lIuzmBELNpfGJamvZ0LOkT4qYFnDCbE/tAagSORuaTfnTKQ==, tarball: file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz}
+  '@spellkave/world-manifest@file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz':
+    resolution: {integrity: sha512-HB2awVYEgYzLLCX2Ypv+Q+7hd3xeigOmkDfTApwx79ihTBkq7VSFJwkQ9NsAHH2Jj4FFzgcV5QMAZH8buOacUA==, tarball: file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz}
     version: 0.1.3
 
-  '@spellkave/world-map@file:.sdk-candidates/spellkave-world-map-0.1.3.tgz':
-    resolution: {integrity: sha512-1S38p+gOY0scABSdjB4AL+YG3euSq/Ibwb3kLHz02Wy4x2NQivlUYE48/4Rp1Wgc4NJzo9s5Jji1CPmqLn87AQ==, tarball: file:.sdk-candidates/spellkave-world-map-0.1.3.tgz}
+  '@spellkave/world-map@file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz':
+    resolution: {integrity: sha512-1S38p+gOY0scABSdjB4AL+YG3euSq/Ibwb3kLHz02Wy4x2NQivlUYE48/4Rp1Wgc4NJzo9s5Jji1CPmqLn87AQ==, tarball: file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz}
     version: 0.1.3
     hasBin: true
     peerDependencies:
@@ -1503,8 +1503,8 @@ packages:
       '@earendil-works/pi-tui':
         optional: true
 
-  '@spellkave/world-model@file:.sdk-candidates/spellkave-world-model-0.1.3.tgz':
-    resolution: {integrity: sha512-64CmRAIaELvDAhYtHe0YLj7K27O50mhwMJtPDp3UbEFR3pPFIr8LwJoOep+b0Sl8yKGrxiIH0QVJxoFaCF6cEA==, tarball: file:.sdk-candidates/spellkave-world-model-0.1.3.tgz}
+  '@spellkave/world-model@file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz':
+    resolution: {integrity: sha512-64CmRAIaELvDAhYtHe0YLj7K27O50mhwMJtPDp3UbEFR3pPFIr8LwJoOep+b0Sl8yKGrxiIH0QVJxoFaCF6cEA==, tarball: file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz}
     version: 0.1.3
 
   '@stablelib/base64@1.0.1':
@@ -4514,27 +4514,35 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@spellkave/agent-observability@file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz': {}
+  '@spellkave/agent-observability@file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz': {}
 
   '@spellkave/authkit@file:.tarballs/authkit(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))':
     optionalDependencies:
       vite: 8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
-  '@spellkave/author-tools@file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz':
+  '@spellkave/author-tools@file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz(svelte@5.59.1)':
     dependencies:
-      '@spellkave/agent-observability': file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz
-      '@spellkave/tool-contracts': file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-      '@spellkave/world-manifest': file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz
-      '@spellkave/world-map': file:.sdk-candidates/spellkave-world-map-0.1.3.tgz
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/agent-observability': file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz
+      '@spellkave/bindings': 3.1.0(svelte@5.59.1)
+      '@spellkave/tool-contracts': file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+      '@spellkave/world-manifest': file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz
+      '@spellkave/world-map': file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       h3-js: 4.5.0
       typebox: 1.1.38
     transitivePeerDependencies:
+      - '@angular/core'
       - '@earendil-works/pi-tui'
+      - '@tanstack/react-query'
+      - react
+      - solid-js
+      - svelte
+      - undici
+      - vue
 
-  '@spellkave/authoring-wasm@3.0.0': {}
+  '@spellkave/authoring-wasm@3.1.0': {}
 
-  '@spellkave/bindings@3.0.0(svelte@5.59.1)':
+  '@spellkave/bindings@3.1.0(svelte@5.59.1)':
     dependencies:
       spacetimedb: 2.16.3(svelte@5.59.1)
     transitivePeerDependencies:
@@ -4546,16 +4554,16 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/host@file:.sdk-candidates/spellkave-host-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)':
+  '@spellkave/host@file:.sdk-candidates/90093fd/spellkave-host-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)':
     dependencies:
-      '@spellkave/agent-observability': file:.sdk-candidates/spellkave-agent-observability-0.1.3.tgz
-      '@spellkave/author-tools': file:.sdk-candidates/spellkave-author-tools-0.1.3.tgz
-      '@spellkave/play-tools': file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
-      '@spellkave/tool-contracts': file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-      '@spellkave/world-client': file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
-      '@spellkave/world-manifest': file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz
-      '@spellkave/world-map': file:.sdk-candidates/spellkave-world-map-0.1.3.tgz
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/agent-observability': file:.sdk-candidates/90093fd/spellkave-agent-observability-0.1.3.tgz
+      '@spellkave/author-tools': file:.sdk-candidates/90093fd/spellkave-author-tools-0.1.3.tgz(svelte@5.59.1)
+      '@spellkave/play-tools': file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)
+      '@spellkave/tool-contracts': file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+      '@spellkave/world-client': file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
+      '@spellkave/world-manifest': file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz
+      '@spellkave/world-map': file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       typebox: 1.1.38
     transitivePeerDependencies:
       - '@angular/core'
@@ -4580,12 +4588,12 @@ snapshots:
       - vite
       - vitest
 
-  '@spellkave/play-tools@file:.sdk-candidates/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)':
+  '@spellkave/play-tools@file:.sdk-candidates/90093fd/spellkave-play-tools-0.1.3.tgz(svelte@5.59.1)(typebox@1.1.38)':
     dependencies:
-      '@spellkave/tool-contracts': file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz
-      '@spellkave/world-client': file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
-      '@spellkave/world-map': file:.sdk-candidates/spellkave-world-map-0.1.3.tgz
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/tool-contracts': file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz
+      '@spellkave/world-client': file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)
+      '@spellkave/world-map': file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       typebox: 1.1.38
     transitivePeerDependencies:
       - '@angular/core'
@@ -4597,9 +4605,9 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/tool-contracts@file:.sdk-candidates/spellkave-tool-contracts-0.1.3.tgz':
+  '@spellkave/tool-contracts@file:.sdk-candidates/90093fd/spellkave-tool-contracts-0.1.3.tgz':
     dependencies:
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       typebox: 1.1.38
 
   '@spellkave/ui-widgets@file:.tarballs/ui-widgets(svelte@5.59.1)(tailwindcss@4.3.5)(vite@8.2.6(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))(vitest@3.2.7(@types/node@24.19.4)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(tsx@4.23.15))':
@@ -4636,12 +4644,12 @@ snapshots:
     transitivePeerDependencies:
       - '@sveltejs/kit'
 
-  '@spellkave/validate-wasm@3.0.0': {}
+  '@spellkave/validate-wasm@3.1.0': {}
 
-  '@spellkave/world-client@file:.sdk-candidates/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)':
+  '@spellkave/world-client@file:.sdk-candidates/90093fd/spellkave-world-client-0.1.3.tgz(svelte@5.59.1)':
     dependencies:
-      '@spellkave/bindings': 3.0.0(svelte@5.59.1)
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/bindings': 3.1.0(svelte@5.59.1)
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       h3-js: 4.5.0
       smol-toml: 1.9.1
       spacetimedb: 2.16.3(svelte@5.59.1)
@@ -4654,18 +4662,18 @@ snapshots:
       - undici
       - vue
 
-  '@spellkave/world-manifest@file:.sdk-candidates/spellkave-world-manifest-0.1.3.tgz':
+  '@spellkave/world-manifest@file:.sdk-candidates/90093fd/spellkave-world-manifest-0.1.3.tgz':
     dependencies:
-      '@spellkave/authoring-wasm': 3.0.0
-      '@spellkave/validate-wasm': 3.0.0
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/authoring-wasm': 3.1.0
+      '@spellkave/validate-wasm': 3.1.0
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       smol-toml: 1.9.1
 
-  '@spellkave/world-map@file:.sdk-candidates/spellkave-world-map-0.1.3.tgz':
+  '@spellkave/world-map@file:.sdk-candidates/90093fd/spellkave-world-map-0.1.3.tgz':
     dependencies:
       '@maplibre/maplibre-gl-style-spec': 26.2.1
       '@resvg/resvg-js': 2.6.2
-      '@spellkave/world-model': file:.sdk-candidates/spellkave-world-model-0.1.3.tgz
+      '@spellkave/world-model': file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz
       '@types/geojson-vt': 3.2.5
       geojson-vt: 4.0.2
       h3-js: 4.5.0
@@ -4674,7 +4682,7 @@ snapshots:
       termdot: 0.1.13
       vt-pbf: 3.1.3
 
-  '@spellkave/world-model@file:.sdk-candidates/spellkave-world-model-0.1.3.tgz': {}
+  '@spellkave/world-model@file:.sdk-candidates/90093fd/spellkave-world-model-0.1.3.tgz': {}
 
   '@stablelib/base64@1.0.1': {}
 
