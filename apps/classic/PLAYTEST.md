@@ -1,3 +1,12 @@
+---
+title: "Classic playtest record"
+summary: "Record local Classic playtests and their findings."
+kind: "record"
+audience: ["maintainer"]
+quality: "unverified"
+tags: ["classic","playtests"]
+---
+
 # Playing the classic app locally
 
 How to start the classic app against the Kavemouth adventure on your own

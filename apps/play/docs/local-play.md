@@ -1,3 +1,12 @@
+---
+title: "Local Play development"
+summary: "Run the Play application against a local world and gateway."
+kind: "guide"
+audience: ["developer","maintainer"]
+quality: "unverified"
+tags: ["play","development"]
+---
+
 # Playing a staged world locally
 
 Paths in this file are relative to `apps/play/` unless they are links.

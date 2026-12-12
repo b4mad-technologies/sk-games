@@ -1,3 +1,12 @@
+---
+title: "Artwork and licences"
+summary: "Look up artwork sources and licensing requirements."
+kind: "reference"
+audience: ["developer","maintainer"]
+quality: "unverified"
+tags: ["art","licences"]
+---
+
 # Art licence
 
 Copyright (c) 2026 Marcel Hild, trading as B4mad Technologies.

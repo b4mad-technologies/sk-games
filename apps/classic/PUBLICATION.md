@@ -1,3 +1,12 @@
+---
+title: "Classic publication preparation"
+summary: "Record the preparation and admission requirements for Classic publication."
+kind: "record"
+audience: ["maintainer"]
+quality: "unverified"
+tags: ["classic","publication"]
+---
+
 # Classic publication preparation
 
 Classic is planned at `classic.play.spellkave.com` for `sk-w8zx.145`.

@@ -1,0 +1,7 @@
+packages: []
+engineStrict: true
+autoInstallPeers: false
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@spellkave/docs-theme@0.4.0'

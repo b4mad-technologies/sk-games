@@ -1,0 +1,15 @@
+{
+  // Assets only. The owner connects Workers Builds after review.
+  "name": "sk-games-docs",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "games.docs.spellkave.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./.vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

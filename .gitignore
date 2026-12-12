@@ -12,3 +12,9 @@ coverage/
 
 # Design system tarballs packed from sk-sites (scripts/pack-design-system).
 .tarballs/
+
+# Documentation sources and evidence are regenerated on every build.
+.vitepress/src/
+.vitepress/cache/
+.vitepress/dist/
+.vitepress/checks.json
