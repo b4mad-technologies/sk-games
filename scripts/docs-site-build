@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Dependencies: pnpm --dir .vitepress install --frozen-lockfile
+set -euo pipefail
+cd "$(dirname "$0")/.."
+exec node .vitepress/build.mjs

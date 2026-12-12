@@ -1,3 +1,12 @@
+---
+title: "Classic design"
+summary: "Describe the Classic shell design and interaction rules."
+kind: "record"
+audience: ["maintainer"]
+quality: "unverified"
+tags: ["classic","design"]
+---
+
 # Classic app: its own design
 
 Status: **accepted by the owner on mocks, 2026-11-15** (epic

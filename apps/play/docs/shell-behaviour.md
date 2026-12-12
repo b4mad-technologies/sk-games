@@ -1,3 +1,12 @@
+---
+title: "Play shell behaviour"
+summary: "Describe the player shell presentation and interaction contracts."
+kind: "concept"
+audience: ["developer","maintainer"]
+quality: "unverified"
+tags: ["play","interaction"]
+---
+
 # Shell behaviour and reviewing the shell without a world
 
 Paths in this file are relative to `apps/play/` unless they are links.

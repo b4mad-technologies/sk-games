@@ -1,3 +1,12 @@
+---
+title: "Repository provenance"
+summary: "Review the extraction history and remaining package boundaries."
+kind: "record"
+audience: ["maintainer"]
+quality: "unverified"
+tags: ["provenance","packages"]
+---
+
 # Source and dependency provenance
 
 The initial source was copied with Git archive from Spellkave

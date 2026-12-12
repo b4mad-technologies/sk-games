@@ -1,3 +1,12 @@
+---
+title: "Play telemetry"
+summary: "Describe client telemetry and its connection lifecycle."
+kind: "concept"
+audience: ["developer","maintainer"]
+quality: "unverified"
+tags: ["play","telemetry"]
+---
+
 # Play telemetry: local run-events and hosted RUM
 
 Paths in this file are relative to `apps/play/` unless they are links.

@@ -1,0 +1,276 @@
+{
+  "undeclaredMax": 0,
+  "rules": [
+    {
+      "pattern": "^README\\.md$",
+      "group": "Start here"
+    },
+    {
+      "pattern": "^ART\\.md$",
+      "group": "Reference"
+    },
+    {
+      "pattern": "^(AGENTS|CLAUDE|PROVENANCE)\\.md$",
+      "group": "Maintainers"
+    },
+    {
+      "pattern": "^adr/",
+      "group": "Decisions"
+    },
+    {
+      "pattern": "^apps/[^/]+/(AGENTS|CLAUDE)\\.md$",
+      "group": "Maintainers"
+    },
+    {
+      "pattern": "^apps/[^/]+/README\\.md$",
+      "group": "Start here"
+    },
+    {
+      "pattern": "^apps/[^/]+/\\.impeccable/",
+      "group": "Maintainers"
+    },
+    {
+      "pattern": "^apps/classic/(DESIGN|PLAYTEST|PUBLICATION)\\.md$",
+      "group": "Maintainers"
+    },
+    {
+      "pattern": "^apps/play/docs/local-play\\.md$",
+      "group": "Guides"
+    },
+    {
+      "pattern": "^apps/play/docs/(shell-behaviour|telemetry)\\.md$",
+      "group": "Concepts"
+    },
+    {
+      "pattern": "^docs-site\\.md$",
+      "group": "Guides"
+    }
+  ],
+  "metadata": {
+    "AGENTS.md": {
+      "title": "Agent instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "CLAUDE.md": {
+      "title": "Claude instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "README.md": {
+      "title": "Spellkave Games",
+      "summary": "Build and test the Spellkave player and map applications.",
+      "kind": "overview",
+      "audience": [
+        "developer",
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "games",
+        "development"
+      ]
+    },
+    "adr/README.md": {
+      "title": "Decision records",
+      "summary": "Find the architecture decisions governing these applications.",
+      "kind": "decision",
+      "audience": [
+        "developer",
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "architecture",
+        "decisions"
+      ]
+    },
+    "apps/chat/AGENTS.md": {
+      "title": "chat Agent instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/chat/CLAUDE.md": {
+      "title": "chat Claude instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/chat/README.md": {
+      "title": "Chat application",
+      "summary": "Develop and verify the chat application.",
+      "kind": "overview",
+      "audience": [
+        "developer",
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "chat",
+        "development"
+      ]
+    },
+    "apps/classic/AGENTS.md": {
+      "title": "classic Agent instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/classic/CLAUDE.md": {
+      "title": "classic Claude instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/maps/.impeccable/surface-brief-body.md": {
+      "title": "maps surface brief: surface-brief-body",
+      "summary": "Record the maps surface design direction.",
+      "kind": "record",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "maps",
+        "design"
+      ]
+    },
+    "apps/maps/.impeccable/surfaces/apps-maps-src-app-svelte.md": {
+      "title": "maps surface brief: apps-maps-src-app-svelte",
+      "summary": "Record the maps surface design direction.",
+      "kind": "record",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "maps",
+        "design"
+      ]
+    },
+    "apps/maps/AGENTS.md": {
+      "title": "maps Agent instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/maps/CLAUDE.md": {
+      "title": "maps Claude instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/maps/README.md": {
+      "title": "Maps application",
+      "summary": "Develop and verify the maps application.",
+      "kind": "overview",
+      "audience": [
+        "developer",
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "maps",
+        "development"
+      ]
+    },
+    "apps/play/.impeccable/surfaces/apps-play-src-app-svelte.md": {
+      "title": "play surface brief: apps-play-src-app-svelte",
+      "summary": "Record the play surface design direction.",
+      "kind": "record",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "play",
+        "design"
+      ]
+    },
+    "apps/play/AGENTS.md": {
+      "title": "play Agent instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    },
+    "apps/play/CLAUDE.md": {
+      "title": "play Claude instructions",
+      "summary": "Describe the repository rules and verification commands for coding agents.",
+      "kind": "reference",
+      "audience": [
+        "maintainer"
+      ],
+      "quality": "unverified",
+      "tags": [
+        "agents",
+        "development"
+      ]
+    }
+  }
+}

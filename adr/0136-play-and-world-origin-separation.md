@@ -1,4 +1,16 @@
+---
+title: "ADR 0136: Play and world origin separation"
+summary: "Record the decision to separate the player and database origins."
+kind: "decision"
+audience: ["developer","operator"]
+quality: "unverified"
+tags: ["architecture","origins"]
+---
+
 # ADR-0136: play.spellkave.com and world.spellkave.com are separate origins
+
+Internal endpoint and infrastructure names in this public record are anonymized
+examples. Private references are identified by ADR number.
 
 **Status:** Proposed
 **Date:** 2026-09-15
@@ -14,8 +26,8 @@
 `play.spellkave.com` is currently a hybrid origin. ADR-0102 D-5 put it on the
 Cloudflare Tunnel path "later" alongside `mcp.spellkave.com`, and ADR-0112 D-5
 enumerates it as one of the three hostnames resolved by `liveTunnel` in
-`infra/cloudflare/tunnel.ts`. The phobos tunnel ingress for that hostname
-targets `http://world.spellkave.svc:3000` (`infra/cloudflare/tunnel.ts`), i.e.
+`infra/cloudflare/tunnel.ts`. The primary tunnel ingress for that hostname
+targets `http://world-service.example.test:3000` (`infra/cloudflare/tunnel.ts`), i.e.
 the SpacetimeDB world service, not a web app.
 
 At the same time, `apps/play/wrangler.jsonc` binds a Worker (`spellkave-play`)
@@ -36,7 +48,7 @@ This differs from every other Spellkave app origin. `maps.spellkave.com`,
 each a plain `cloudflare.WorkersCustomDomain` serving a Worker's root
 (`infra/cloudflare/worker.ts`). Play is the one exception, and the exception
 is why `play.spellkave.com/` 404s and why the SpacetimeDB origin cannot be
-addressed by a name of its own (`world.spellkave.svc` in-cluster, no public
+addressed by a name of its own (`world-service.example.test` in-cluster, no public
 DNS name that says "database").
 
 Spellkave is in first external-deployment posture (root `CLAUDE.md`,
@@ -49,9 +61,9 @@ cutover rather than requiring a zero-downtime migration path.
 ### D-1: The public SpacetimeDB origin moves to `world.spellkave.com`
 
 `infra/cloudflare/tunnel.ts` gets a new Cloudflare Tunnel ingress hostname,
-`world.spellkave.com`, on both the live phobos tunnel ingress
-(`http://world.spellkave.svc:3000`, matching the in-cluster Service name) and
-the registered triton fallback tunnel (today `http://127.0.0.1:3000`, the same
+`world.spellkave.com`, on both the live primary tunnel ingress
+(`http://world-service.example.test:3000`, matching the in-cluster Service name) and
+the registered secondary fallback tunnel (today `http://127.0.0.1:3000`, the same
 loopback shape used for `mcp`/`api` on that tunnel). A new `world.spellkave.com`
 CNAME follows `liveTunnel`, the same pattern as the existing `mcpCname` /
 `apiCname` / `playCname` records. `play.spellkave.com` is removed from both
@@ -154,7 +166,7 @@ is out of scope for `infra/cloudflare` and is tracked as a runbook update
   Service name rather than the public hostname — `player-mcp`
   (`SPELLKAVE_MCP_WORLD_URL`, `SPELLKAVE_URL`), the Account API
   (`SPELLKAVE_URL`), and `npc-host` (`SPELLKAVE_URL=http://world:3000`), all
-  set in `infra/phobos-player-mcp/workloads.ts` — are unchanged by this
+  set in `infra/player-mcp/workloads.ts` — are unchanged by this
   decision. The RUM origin check in `infra/cloudflare/telemetry.ts`
   (`telemetryRumOriginRules`) stays `https://play.spellkave.com`: it gates
   browser telemetry from the Play SPA's own origin, which does not move.
@@ -165,7 +177,7 @@ The hybrid origin is the root cause of two independent problems: a public
 website returning 404 at its own root, and a web-app deployment shape that
 cannot be the same `WorkersCustomDomain` pattern every sibling app uses. Both
 resolve at once by giving each concern its own name — `world.spellkave.com`
-for the database, matching the in-cluster `world.spellkave.svc` naming already
+for the database, matching the in-cluster `world-service.example.test` naming already
 in use, and `play.spellkave.com` for the SPA, matching `maps`/`account`/
 `admin`/`design`. The CORS research (D-5) removed the one open technical
 question — whether splitting origins would require a SpacetimeDB or gateway
@@ -198,8 +210,8 @@ change — before this decision was finalized; it does not.
 ### Known Gaps
 
 - **G-1:** `SECURITY.md`, `docs/player-mcp-security.md`,
-  `infra/phobos-player-mcp/workloads.ts:2196`'s "play.spellkave.com still
-  originates in the connector" comment, `scripts/ci/smoke-phobos.sh`'s
+  `infra/player-mcp/workloads.ts:2196`'s "play.spellkave.com still
+  originates in the connector" comment, `scripts/ci/smoke-runtime.sh`'s
   `play_origin` smoke target, `infra/cloudflare/README.md`'s "Play Wrangler"
   row (D-2), and the `/app/`-suffixed links in
   `apps/website`/`apps/account`/`packages/spellkave-ui` are not updated by
@@ -231,26 +243,26 @@ maintenance for a case that cannot occur.
 
 Considered names like `db.spellkave.com` or `spacetime.spellkave.com`.
 Rejected in favor of `world.spellkave.com` because it matches the existing
-in-cluster Service name `world.spellkave.svc` already used throughout
-`infra/phobos-player-mcp/workloads.ts` — one name for the same thing at both
+in-cluster Service name `world-service.example.test` already used throughout
+`infra/player-mcp/workloads.ts` — one name for the same thing at both
 layers, rather than a public alias that needs its own translation.
 
 ## References
 
-- [ADR-0102](https://github.com/b4mad-technologies/sk-server/blob/main/adr/0102-hosted-identity-seats-and-edge.md) D-5 — Cloudflare Tunnel
+- ADR-0102 (private record) D-5 — Cloudflare Tunnel
   edge, `play.spellkave.com` named as a later tunnel hostname
-- [ADR-0110](https://github.com/b4arena/spellkave/blob/caabec3c9a6160c10a7f394be9159638fe951144/specifications/adr/0110-operator-surface-leaves-the-public-website.md) D-2 —
+- ADR-0110 (private record) D-2 —
   `WorkersCustomDomain` + same-origin Account-API proxy pattern, and the
   transport-not-principal rule this ADR's D-3 reuses unchanged
-- [ADR-0112](https://github.com/b4mad-technologies/sk-meta/blob/main/adr/0112-phobos-player-runtime.md) D-5 — public DNS follows
+- ADR-0112 (private record) D-5 — public DNS follows
   `liveTunnel`; enumerates `play.spellkave.com` as a tunnel CNAME
 - `infra/cloudflare/tunnel.ts`, `infra/cloudflare/worker.ts`,
   `infra/cloudflare/README.md`, `infra/cloudflare/telemetry.ts`
 - `apps/play/wrangler.jsonc`, `apps/play/src/worker.ts`,
   `apps/play/src/lib/play-session.ts`
-- `infra/phobos-player-mcp/workloads.ts` (`worldServiceUrl()` consumers,
+- `infra/player-mcp/workloads.ts` (`worldServiceUrl()` consumers,
   `:2196` NetworkPolicy comment)
 - `infra/runbooks/workos-production-cutover.md`
-- `scripts/ci/smoke-phobos.sh` (`play_origin`)
+- `scripts/ci/smoke-runtime.sh` (`play_origin`)
 - SpacetimeDB 2.10.0 upstream: `crates/client-api/src/routes/mod.rs:84-90`
 - Beads: `sk-jay0.5.1.25` (epic), `.25.1`–`.25.5`
