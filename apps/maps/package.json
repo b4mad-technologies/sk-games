@@ -18,7 +18,7 @@
 		"@spellkave/map-canvas": "0.1.0",
 		"@spellkave/ui": "0.1.0",
 		"@spellkave/ui-widgets": "0.1.0",
-		"@spellkave/world-client": "0.2.0",
+		"@spellkave/world-client": "0.3.0",
 		"maplibre-gl": "6.4.1",
 		"svelte": "^5.46.4"
 	},
