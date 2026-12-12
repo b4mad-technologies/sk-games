@@ -16,7 +16,7 @@
 		"@spellkave/map-canvas": "0.1.0",
 		"@spellkave/ui": "0.1.0",
 		"@spellkave/ui-widgets": "0.1.0",
-		"@spellkave/world-client": "0.3.0",
+		"@spellkave/world-client": "0.3.1",
 		"bits-ui": "2.18.1",
 		"svelte": "^5.46.4"
 	},
