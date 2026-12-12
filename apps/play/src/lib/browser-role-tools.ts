@@ -1,19 +1,22 @@
-import { snapshotDb } from "@spellkave/sdk";
-import type { LiveSession } from "@spellkave/session";
+import { snapshotDb } from "@spellkave/world-client";
+import type { LiveSession } from "@spellkave/host";
 import {
 	type AuthorToolContext,
 	type AuthorWorkspace,
 	createBrowserAuthorFacingBoundTools,
 	initializeBrowserAuthorTools,
-} from "@spellkave/tool-authoring/browser";
+} from "@spellkave/author-tools/browser";
 import { type ToolRole, toolContractsForRole } from "@spellkave/tool-contracts";
 import {
 	createDmExtensionTools,
 	createPlayerFacingTools,
+	createPlayerToolState,
 	type SpellkaveToolContext,
-} from "@spellkave/tool-player";
-import type { BoundTool } from "@spellkave/tool-runtime";
+} from "@spellkave/play-tools";
+import type { OperationConnection } from "@spellkave/tool-contracts/operation";
+import type { BoundTool } from "@spellkave/tool-contracts/runtime";
 import type { TSchema } from "typebox";
+import { createBrowserOperationHost } from "./browser-operation-host";
 
 export type BrowserRoleTool = BoundTool<TSchema, unknown>;
 
@@ -22,6 +25,10 @@ export interface BrowserRoleToolContexts {
 	readonly authorizedRoles: readonly ToolRole[];
 	readonly player: SpellkaveToolContext;
 	readonly author?: AuthorToolContext;
+	/** The world the player context is connected to. */
+	readonly connection: OperationConnection;
+	/** Aborts running tools when the owner closes the world. */
+	readonly signal: AbortSignal;
 }
 
 export interface BrowserRoleToolSet {
@@ -31,7 +38,7 @@ export interface BrowserRoleToolSet {
 }
 
 export interface LiveBrowserRoleToolArgs {
-	/** The one open session (`@spellkave/session`'s `openSession`), actor client included. */
+	/** The one open session (`@spellkave/host`'s `openSession`), actor client included. */
 	readonly live: LiveSession;
 	readonly authorizedRoles: readonly ToolRole[];
 	readonly authorWorkspace?: AuthorWorkspace;
@@ -44,13 +51,21 @@ export function createBrowserRoleTools(contexts: BrowserRoleToolContexts): Brows
 		for (const tool of tools) implementations.set(tool.name, tool);
 	};
 
-	if (contexts.authorizedRoles.includes("PLAYER")) add(createPlayerFacingTools(contexts.player));
-	if (contexts.authorizedRoles.includes("DM")) add(createDmExtensionTools(contexts.player));
+	const base = { host: createBrowserOperationHost(), config: {}, signal: contexts.signal };
+	const session = {
+		...base,
+		world: { kind: "session" as const, connection: contexts.connection, client: contexts.player },
+	};
+	// PLAYER and DM tools observe one seat, so they share one set of cursors.
+	const state = createPlayerToolState(contexts.player);
+	if (contexts.authorizedRoles.includes("PLAYER"))
+		add(createPlayerFacingTools(session, {}, state));
+	if (contexts.authorizedRoles.includes("DM")) add(createDmExtensionTools(session, {}, state));
 	if (contexts.authorizedRoles.includes("AUTHOR")) {
 		if (contexts.author === undefined) {
 			throw new Error("AUTHOR tools require an explicit browser author context.");
 		}
-		add(createBrowserAuthorFacingBoundTools(contexts.author));
+		add(createBrowserAuthorFacingBoundTools(contexts.author, base));
 	}
 
 	const tools = contexts.authorizedRoles.flatMap((role) =>
@@ -115,5 +130,11 @@ export async function createLiveBrowserRoleTools(
 		};
 	}
 
-	return createBrowserRoleTools({ authorizedRoles: args.authorizedRoles, player, author });
+	return createBrowserRoleTools({
+		authorizedRoles: args.authorizedRoles,
+		player,
+		author,
+		connection: { url: args.live.binding.url, db: args.live.binding.db, profile: undefined },
+		signal: args.live.world.signal,
+	});
 }

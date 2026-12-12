@@ -9,7 +9,7 @@
 # and asserts `document.scrollingElement` never exceeds the viewport.
 #
 # `vite dev` rather than a `build` + `preview` pair: `demo.html` is a second
-# development-only HTML entry; production bundles index and playground,
+# development-only HTML entry; production bundles only index,
 # so `dist/` has no `demo.html` to serve.
 set -euo pipefail
 

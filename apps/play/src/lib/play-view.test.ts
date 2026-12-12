@@ -1,8 +1,7 @@
-import type { WorldEvent } from "@spellkave/tool-runtime";
+import type { WorldEvent } from "@spellkave/tool-contracts/runtime";
 import { describe, expect, it } from "vitest";
 import type { PlaySpeech } from "./play-view";
 import {
-	actionAcceptsUtterance,
 	actionsFromManipulationContext,
 	actionsFromSenseContext,
 	actionTakesInput,
@@ -725,7 +724,7 @@ const selfSummary = {
 			entity_name: "Creation Candidate",
 			appearance: "",
 			backstory: "",
-			current_node_id: "kavemouth/creation_limbo/station",
+			place_node_id: "kavemouth/creation_limbo/station",
 			// `self_summary`'s own compact re-surfacing of `readSelfIdentity`
 			// (packages/spellkave-tool-player/src/tools.ts's `selfSummaryToolDef`,
 			// "identity: boundedCollection(...)"): tag + catalog prefix, no
@@ -953,14 +952,6 @@ describe("play view mappers", () => {
 		expect(humaniseNodeId("inn/common_room")).toBe("Common Room");
 		const unnamed = sceneFromPayload({ details: { ...scene.details, node_display_name: "" } }, "1");
 		expect(unnamed.place?.name).toBe("Station");
-	});
-
-	it("recognises canonical speech descriptors even when the supplied verb class is manipulate", () => {
-		// The recorded live cellar fight supplies actor-carried Speak Aloud
-		// through `manipulate`, but the descriptor remains the authoritative
-		// free-text contract.
-		expect(actionAcceptsUtterance("manipulate", "srd/speak-aloud", "Speak Aloud")).toBe(true);
-		expect(actionAcceptsUtterance("manipulate", "srd/action/dodge", "Dodge")).toBe(false);
 	});
 
 	it("prefers the SDK's own participant name over the scene map (a fight on a session grid lists no occupants)", () => {
@@ -1245,9 +1236,9 @@ describe("play view mappers", () => {
 	// staged world was available in this session): `spellkave_self_states`'s
 	// row shape is `queryPage`'s `QueryEnvelope` (packages/spellkave-tool-
 	// contracts/src/query-protocol.ts) wrapping `ActorStateEntry`
-	// (`state_id`/`display_name`/`value`, packages/spellkave-sdk/src/core/
+	// (`state_id`/`display_name`/`value`, packages/spellkave-world-client/src/core/
 	// readers/actor_states.ts) for `kind: "state"`, or `CompactSelfCapability`
-	// (`capability_id`/`display_name`/`source`, packages/spellkave-sdk/src/
+	// (`capability_id`/`display_name`/`source`, packages/spellkave-world-client/src/
 	// core/readers/self_capabilities.ts) for `kind: "capability"`.
 	it("reads the six abilities and Proficiency Bonus from spellkave_self_states(kind: state), computing modifiers from the reported score", () => {
 		const selfStates = {

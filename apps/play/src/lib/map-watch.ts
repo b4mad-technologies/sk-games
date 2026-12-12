@@ -1,5 +1,5 @@
 import type { ActorPlace, OccupancyPlace } from "@spellkave/map-canvas";
-import type { WatchActor, WatchEvent } from "@spellkave/sdk";
+import type { WatchActor, WatchEvent } from "@spellkave/world-client";
 
 export type PlayMapWatch = {
 	overlay: boolean;

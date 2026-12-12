@@ -1,7 +1,7 @@
 <script lang="ts">
 	// WorldArtwork is a default Svelte component export; a named import breaks Vite HMR.
 	import WorldArtwork, { type WorldArtworkState } from "@spellkave/map-canvas/world-artwork";
-	import type { EntityArt } from "@spellkave/sdk/readers";
+	import type { EntityArt } from "@spellkave/world-client/readers";
 	import { playObservation } from "../lib/play-observation";
 
 	let { art, gatewayOrigin, slug, token, label, compact = false, surface, ordinal = 0 }: {

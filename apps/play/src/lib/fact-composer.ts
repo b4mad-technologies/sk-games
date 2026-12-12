@@ -10,7 +10,7 @@ import {
 	type IntentInputValues,
 	type IntentSemanticContext,
 	inputValuesToText,
-} from "@spellkave/sdk";
+} from "@spellkave/world-client";
 import type {
 	PlayExit,
 	PlayManipulationAction,

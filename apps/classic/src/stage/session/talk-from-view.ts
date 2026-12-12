@@ -7,7 +7,7 @@
 // ledger/designs/guided-dialogue-tree.md). The outline shown is the DM's; the
 // client keeps no answer list of its own and never branches on a step id.
 
-import type { DialogueGuide } from "@spellkave/sdk";
+import type { DialogueGuide } from "@spellkave/world-client";
 import type {
 	PlayAction,
 	PlayManipulationPrompt,

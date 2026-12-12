@@ -1,8 +1,8 @@
-import { snapshotDbFromFixture } from "@spellkave/sdk";
+import { snapshotDbFromFixture } from "@spellkave/world-client";
 import {
 	AUTHOR_OFFLINE_TOOL_NAMES,
 	BROWSER_AUTHOR_TOOL_NAMES,
-} from "@spellkave/tool-authoring/browser";
+} from "@spellkave/author-tools/browser";
 import { DESCRIBE_TOOL, GET_TOOL, toolContractsForRole } from "@spellkave/tool-contracts";
 import {
 	EXPORT_GRANTS_TOOL,
@@ -14,17 +14,31 @@ import {
 	REVOKE_ROLE_TOOL,
 	STAGE_SCENE_TOOL,
 } from "@spellkave/tool-contracts/schemas";
-import type { SpellkaveToolContext } from "@spellkave/tool-player";
+import type { SpellkaveToolContext } from "@spellkave/play-tools";
 import { describe, expect, it, vi } from "vitest";
 
-import { createBrowserRoleTools, createMemoryAuthorWorkspace } from "./browser-role-tools";
+import {
+	type BrowserRoleToolContexts,
+	createBrowserRoleTools as composeBrowserRoleTools,
+	createMemoryAuthorWorkspace,
+} from "./browser-role-tools";
+
+function createBrowserRoleTools(
+	contexts: Omit<BrowserRoleToolContexts, "connection" | "signal">,
+) {
+	return composeBrowserRoleTools({
+		...contexts,
+		connection: { url: "offline", db: "fixture", profile: undefined },
+		signal: new AbortController().signal,
+	});
+}
 
 function playerContext(): SpellkaveToolContext {
 	return {
 		db: snapshotDbFromFixture({
 			world_time: [{ tick: 1n }],
-			visible_manifest_authored_entity: [],
-			visible_manifest_authored_entity_coverage: [{ status: "complete", projectionVersion: 1 }],
+			manifest_authored_entity: [],
+			manifest_authored_entity_coverage: [{ status: "complete", projectionVersion: 1 }],
 		}),
 		act: { actorId: "actor:browser" },
 	};
@@ -127,7 +141,6 @@ describe("browser role tool composition", () => {
 			| { details?: { ok?: boolean; code?: string } }
 			| undefined;
 		const described = (await tools.byName.get(DESCRIBE_TOOL)?.execute("t", {
-			kind: "entities",
 			key: "x",
 		})) as { details?: { ok?: boolean; code?: string } } | undefined;
 		expect(got?.details).toMatchObject({ ok: false, code: "not_publisher" });

@@ -447,30 +447,8 @@ different available/mounted counts alone do not prove a dropped description.
 Opening an explanation emits presentation evidence with interaction 0, not a
 world-action intent. No description content or action identity is exported.
 
-`playground.html` is the interactive, separately built mock entry point.
-It mounts the production `App.svelte` / `PlayTable` / shared widgets through
-an explicit in-memory `PlaySandbox`, without reading or replacing the player's
-session credentials, loading an account, or opening a world connection.
-The live entry never supplies this dependency; a URL flag cannot enable it.
-Creation is the default. The collapsible overlay selects Creation,
-Conversation, Exploration, Combat, or Reaction, resets the mounted shell,
-and exposes the action log and current view. `?scene=creation&step=name`
-links to a starting checkpoint, not a saved running session.
-
-Playground scenes use the same versioned recording envelope and Play parser as
-the live seat-menu export. Checked-in recordings carry provenance; the older
-illustrative scenes are explicitly marked as migrated fixtures, not live proof.
-An optional data-only scenario overlay references recording/frame IDs and maps
-exact inputs to existing frames. It cannot execute code, patch a view, calculate
-damage, or invent a reply. Unrecorded inputs leave the view unchanged.
-`src/playground/scenes.ts` owns the catalog; the recording controller owns the
-in-memory session adapter. See `docs/recordings.md` for capture, review, migration,
-and overlay authoring. Do not hand-maintain duplicate PlayView JSON models.
-`src/playground/fixtures.ts` remains the synthetic unit/layout-test fixture
-source (tests re-export it through `src/test/sample-view.ts`), not the Playground
-runtime's source of scenes. Page reload/reset loses local frame selection.
-The entry is included in the production asset build for later hosted demos;
-building it does not deploy it. It does not control real sessions.
+`src/playground/fixtures.ts` is the synthetic unit and layout-test fixture
+source (tests re-export it through `src/test/sample-view.ts`).
 
 `demo.html` remains the development-only layout regression entry, mounting
 `App.svelte` on the same authored `PlayView` examples:

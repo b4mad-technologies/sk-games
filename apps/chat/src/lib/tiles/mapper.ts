@@ -294,7 +294,7 @@ function applyOrient(prev: TilesView, payload: unknown, event: McpToolEvent): Ti
 			? payload.scene
 			: undefined;
 	if (scene !== undefined) {
-		const nodeId = asString(isRecord(selfSummary) ? selfSummary.current_node_id : undefined);
+		const nodeId = asString(isRecord(selfSummary) ? selfSummary.place_node_id : undefined);
 		next = applyScene(
 			next,
 			nodeId !== undefined && scene.node_id === undefined ? { ...scene, node_id: nodeId } : scene,

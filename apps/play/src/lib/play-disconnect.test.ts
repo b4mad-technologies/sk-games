@@ -6,7 +6,7 @@ const state = vi.hoisted(() => ({
 	live: undefined as unknown,
 	tools: new Map<string, { execute: ReturnType<typeof vi.fn> }>(),
 }));
-vi.mock("@spellkave/session", () => ({
+vi.mock("@spellkave/host", () => ({
 	openSession: vi.fn((_binding, callbacks) => {
 		state.disconnect = callbacks.onDisconnect;
 		return state.live === undefined ? new Promise(() => {}) : Promise.resolve(state.live);
@@ -60,8 +60,8 @@ it("does not publish an in-flight read or dispatch a write after disconnect", as
 		session: {
 			conn: {
 				db: {
-					visible_entity_tag: { iter: () => [] },
-					visible_entity_tag_coverage: {
+					entity_tag: { iter: () => [] },
+					entity_tag_coverage: {
 						iter: () => [{ status: "complete", projectionVersion: 1 }],
 					},
 				},

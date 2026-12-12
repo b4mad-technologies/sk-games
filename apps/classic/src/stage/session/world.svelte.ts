@@ -8,7 +8,7 @@
 // about whether an attempt will work. It sends the attempt and shows the
 // answer.
 
-import { type DialogueGuide, utteranceFromInputValues } from "@spellkave/sdk";
+import { type DialogueGuide, utteranceFromInputValues } from "@spellkave/world-client";
 import type { OpenPlaySessionArgs, PlaySessionHandle } from "../../../../play/src/lib/play-session";
 import type { PlayAction, PlayView } from "../../../../play/src/lib/play-view";
 import { creationModel } from "../../creation/creation";
@@ -410,6 +410,8 @@ export class LiveWorld implements World {
 				url: config.url,
 				db: config.db,
 				token: config.token,
+				// A local node's credential may carry no `exp` of its own.
+				leaseExpiresAt: Date.now() + 86_400_000,
 				actorId: config.actorId,
 				authorizedToolRoles: ["PLAYER"],
 				// The area map is a way to travel here, so it shows every floor.

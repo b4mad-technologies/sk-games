@@ -197,7 +197,7 @@ is
 Milestone sequences and `bin/sko11y` query recipes:
 `.agents/skills/sk-o11y/workflows/hosted-play-rum.md` (private monorepo).
 
-`connected` is driven by `@spellkave/session`'s `openSession` `onPhase` hook
+`connected` is driven by `@spellkave/host`'s `openSession` `onPhase` hook
 (`packages/spellkave-session/src/session.ts`), not by the first rendered
 view: it fires on the `factual_context` phase, the last of `ready` → `setup`?
 → `resolve_actor` → `factual_context`. `ready` and `factual_context` are

@@ -1,4 +1,4 @@
-import type { WatchActor, WatchItem } from "@spellkave/sdk";
+import type { WatchActor, WatchItem } from "@spellkave/world-client";
 import type { DocsReferenceGroup, DocsRowEntryView } from "@spellkave/ui-widgets/catalogue";
 import { describe, expect, it } from "vitest";
 import { type DrawerFrame, type DrawerLinks, drawerRowView } from "./drawer-view";

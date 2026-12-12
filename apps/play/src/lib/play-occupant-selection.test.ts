@@ -2,14 +2,14 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { openPlaySession } from "./play-session";
 
 const tools = vi.hoisted(() => new Map<string, { execute: ReturnType<typeof vi.fn> }>());
-vi.mock("@spellkave/session", () => ({
+vi.mock("@spellkave/host", () => ({
 	openSession: async () => ({
 		actorId: "1",
 		session: {
 			conn: {
 				db: {
-					visible_entity_tag: { iter: () => [] },
-					visible_entity_tag_coverage: {
+					entity_tag: { iter: () => [] },
+					entity_tag_coverage: {
 						iter: () => [{ status: "complete", projectionVersion: 1 }],
 					},
 				},
@@ -58,7 +58,7 @@ it("refreshes selected contents on revision changes and clears withdrawn childre
 		})),
 	});
 	const detailRead = vi.fn(async (_call, params) => {
-		if (params.target_id)
+		if (params.target_ref)
 			return visible
 				? sceneTarget("9", "s:item:9", "child")
 				: { details: { status: "unknown_target" } };
@@ -101,7 +101,7 @@ it("refreshes selected contents on revision changes and clears withdrawn childre
 		});
 		visible = true;
 		await handle.selectOccupant?.({ id: "9", targetRef: "item:9", name: "Gem" });
-		expect(detailRead).toHaveBeenLastCalledWith("play", { target_id: "item:9" });
+		expect(detailRead).toHaveBeenLastCalledWith("play", { target_ref: "item:9" });
 		expect(onView.mock.lastCall?.[0].occupantDetail.entityId).toBe("9");
 		visible = false;
 		await handle.refresh();

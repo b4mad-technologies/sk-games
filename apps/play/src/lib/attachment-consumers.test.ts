@@ -1,5 +1,6 @@
-import { snapshotDbFromFixture } from "@spellkave/sdk";
-import { createPlayerFacingToolMap, type SpellkaveToolContext } from "@spellkave/tool-player";
+import { createMemoryOperationHost } from "@spellkave/tool-contracts/operation/testing";
+import { snapshotDbFromFixture } from "@spellkave/world-client";
+import { createPlayerFacingToolMap, type SpellkaveToolContext } from "@spellkave/play-tools";
 import { expect, it } from "vitest";
 import { contextualActions } from "./play-action-context";
 import {
@@ -18,24 +19,24 @@ function commandMenu(actions: readonly PlayAction[], group?: string) {
 it("shares public non-SRD action classifications between Play and a command menu without changing attempts", async () => {
 	const metadata = [{ actionId: "orbital/inspect", tag: "survey" }];
 	const db = snapshotDbFromFixture({
-		visible_entity_tag: [],
-		visible_entity_tag_coverage: [{ status: "complete", projectionVersion: 1 }],
+		entity_tag: [],
+		entity_tag_coverage: [{ status: "complete", projectionVersion: 1 }],
 		action_definition_tag: metadata,
 		world_time: [{ tick: 1n }],
-		visible_manifest_authored_entity_coverage: [{ status: "complete", projectionVersion: 1 }],
-		visible_manifest_authored_entity: [],
+		manifest_authored_entity_coverage: [{ status: "complete", projectionVersion: 1 }],
+		manifest_authored_entity: [],
 		directly_controlled_actor_spatial_location: [{ entityId: 1n }],
 		action_definition: [
 			{ actionId: "orbital/inspect", displayName: "Inspect", selfOnly: false, selfEligible: false },
 		],
 		outcome_template: [{ manipulationActionId: "orbital/inspect", communicationSpeechActId: "" }],
-		visible_manipulation_context: [
+		manipulation_context: [
 			{ perceiverEntityId: 1n, ready: true, schemaVersion: 1, revision: 1n },
 		],
-		visible_manipulation_available_action: [
+		manipulation_available_action: [
 			{ perceiverEntityId: 1n, actionId: "orbital/inspect", nicheIds: [] },
 		],
-		visible_manipulation_observed_target: [
+		manipulation_observed_target: [
 			{
 				perceiverEntityId: 1n,
 				targetFactId: "entity:2",
@@ -44,7 +45,16 @@ it("shares public non-SRD action classifications between Play and a command menu
 			},
 		],
 	});
-	const tools = createPlayerFacingToolMap({ db, act: { actorId: "1" } } as SpellkaveToolContext);
+	const tools = createPlayerFacingToolMap({
+		host: createMemoryOperationHost(),
+		config: {},
+		signal: new AbortController().signal,
+		world: {
+			kind: "session",
+			connection: { url: "offline", db: "fixture", profile: undefined },
+			client: { db, act: { actorId: "1" } } as SpellkaveToolContext,
+		},
+	});
 	const read = async () =>
 		actionsFromManipulationContext(
 			manipulationContextFromPayload(

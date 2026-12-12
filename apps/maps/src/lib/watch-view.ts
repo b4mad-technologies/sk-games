@@ -1,5 +1,5 @@
 import type { OccupancyPlace } from "@spellkave/map-canvas";
-import type { WatchActor, WatchEvent, WatchItem } from "@spellkave/sdk";
+import type { WatchActor, WatchEvent, WatchItem } from "@spellkave/world-client";
 import type { Occupant } from "@spellkave/ui-widgets";
 
 export type MineWatchArgs = {

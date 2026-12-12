@@ -225,7 +225,7 @@ describe("spokenLines", () => {
 
 	it("keeps regular lines as they are, with the addressee", () => {
 		const speech = [
-			line("2", 12, "168", "Borin", "Good evening.", { addressee: 6, addresseeName: "Aldwin" }),
+			line("2", 12, "168", "Borin", "Good evening.", { addressee: "6", addresseeName: "Aldwin" }),
 			line("1", 10, "6", "Aldwin", "Welcome."),
 		];
 		expect(spokenLines(view({ speech } as Partial<PlayView>))).toEqual([
@@ -245,7 +245,7 @@ describe("spokenLines", () => {
 	it("folds the extra row of speaking aloud into the regular one", () => {
 		// Live rows speech:58 and speech:59.
 		const speech = [
-			line("58", 381, "entity:168", "entity:168", "Testing.", { mine: false, addressee: 6 }),
+			line("58", 381, "entity:168", "entity:168", "Testing.", { mine: false, addressee: "6" }),
 			line("59", 381, "168", "Borin", "Testing."),
 		];
 		expect(spokenLines(view({ speech } as Partial<PlayView>)).map((row) => row.key)).toEqual([
@@ -255,7 +255,7 @@ describe("spokenLines", () => {
 
 	it("shows words to the room once, as the hero's own", () => {
 		// Live rows speech:61 to speech:63: one per listener, no regular row.
-		const extra = { mine: false, addressee: 12, addresseeName: "Brother Caddoc" };
+		const extra = { mine: false, addressee: "12", addresseeName: "Brother Caddoc" };
 		const speech = [
 			line("61", 389, "entity:6", "Someone", "Is anyone hungry?", extra),
 			line("62", 389, "entity:12", "Someone", "Is anyone hungry?", extra),

@@ -23,7 +23,7 @@ Replaces the retired `@spellkave/map-view` SVG widget and the website
    `spellkave:*` behind More). Hover shows an infobox at the pointer. Indoor
    floors switch from a picker bottom-right when `tiles.json` has multiple levels.
 6. Seat claim/release; "my seat" marker via
-   `visible_actor_spatial_location` + Overpass
+   `actor_spatial_location` + Overpass
    `node["spellkave:node_id"=…]` (live on subscription updates).
 7. Deep link `/w/<slug>` opens a world; `/w/<slug>/place|<person>|<thing>/<id>`
    opens that resource (History API). Unknown ids are ignored.

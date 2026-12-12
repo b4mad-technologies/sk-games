@@ -1645,7 +1645,7 @@ export type ActStatusKind = "quiet" | "delta" | "rejected" | "failed" | "blocked
 
 /**
  * `PlaySessionHandle.act`/`move`/`react`/`endTurn` only ever resolve to an
- * already-rendered string (`messageForAct` et al., `@spellkave/tool-runtime`)
+ * already-rendered string (`messageForAct` et al., `@spellkave/tool-contracts/runtime`)
  * — the `ActPlayerResult.kind` a dispatch actually classified to is computed
  * and recorded onto `play-trail.ts`'s ring buffer for telemetry, then
  * discarded before the caller ever sees it. Rather than widen that return

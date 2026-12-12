@@ -353,7 +353,7 @@
 			{/each}
 		</div>
 		<Gap title="Tokens on the plate are discs with names; creature art exists but the widget does not draw it." where="packages/spellkave-ui-widgets/src/BattleMap.svelte" />
-		<Gap title="Click-to-walk is a client loop of single steps. No reachable-cells read, so no range shading and no path cost." where="packages/spellkave-sdk/src/core/movement.ts:98" />
+		<Gap title="Click-to-walk is a client loop of single steps. No reachable-cells read, so no range shading and no path cost." where="packages/spellkave-world-client/src/core/movement.ts:98" />
 		<Gap title="Cost and range per action sit in public tables but no reader projects them; the hints in the menu are faked." where="server/src/world_interaction/layer3/affordance_template.rs:69,82" />
 		<Gap title="No dice or roll widget, and no round counter (sk-jay0.2.13)." />
 	</aside>

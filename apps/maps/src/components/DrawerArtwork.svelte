@@ -1,6 +1,6 @@
 <script lang="ts">
 	import WorldArtwork from "@spellkave/map-canvas/world-artwork";
-	import type { EntityArt } from "@spellkave/sdk";
+	import type { EntityArt } from "@spellkave/world-client";
 
 	let {
 		art,
