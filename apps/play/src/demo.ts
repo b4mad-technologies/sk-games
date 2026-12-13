@@ -145,7 +145,7 @@ window.sessionStorage.setItem(
 		access_token: "local-demo-token",
 		id_token: "",
 		expires_at: Date.now() + 3_600_000,
-		display_name: "Marcel",
+		display_name: "Mossling",
 	}),
 );
 window.history.replaceState({}, "", `/demo.html?world=demo1&beat=${beat}`);

@@ -56,7 +56,7 @@ What the npm boundary showed:
 | Tailwind scans package source | `@source` in each app stylesheet | the monorepo path `../../../packages/...` silently drops classes (play: 43 utilities) | `@source` now reads `../node_modules/@spellkave/<pkg>/src`; works because the packages ship `src`. A package CSS entry that declares its own `@source` would remove the coupling |
 | Tests read package `.svelte` files | play `Thread.test.ts` (`SpeechBubble.svelte`), play `App.smoke.test.ts` (`Place.svelte`), maps `App.smoke.test.ts` (`MapCanvas.svelte`) | not in the package `exports` | read through `node_modules` paths now; better: move these CSS-contract checks to sk-sites |
 | Tile-clip selection names package files | `apps/play/scripts/tile-clip-selection.ts` | package files never change here, so it always runs every card | none needed |
-| Packages are `private`, version `0.0.0` | all five | `pnpm pack` works; `npm publish` would refuse | sk-sites publish preparation (bead sk-jay0.7.405.41.5) |
+| Packages are `private`, version `0.1.0` | all five at the pinned sk-sites commit | `pnpm pack` works; `npm publish` would refuse | sk-sites publish preparation (bead sk-jay0.7.405.41.5) |
 
 Scripts run through pnpm (`pnpm run`, `pnpm exec`) get the tsx loader;
 `npx vitest` does not.
@@ -76,9 +76,11 @@ Scripts run through pnpm (`pnpm run`, `pnpm exec`) get the tsx loader;
 - `apps/play/scripts/local-world-gateway.mjs` and
   `apps/maps/scripts/local-demo-gateway.mjs` (local development only)
   import `packages/spellkave-mcp/src/*` and
-  `packages/spellkave-world-map/src/index.ts` by monorepo path and read
-  `packages/spellkave-adventure-elven-mini/assets`. `@spellkave/mcp`
-  (sk-sdk) is not on npm.
+  `packages/spellkave-world-map/src/index.ts` by monorepo path. The Maps demo
+  gateway reads `packages/spellkave-adventure-kavemouth/assets`; the Play
+  gateway requires installed adventure assets under
+  `SPELLKAVE_LOCAL_WORLD_ASSETS_ROOT/<slug>` and has no source-asset fallback.
+  `@spellkave/mcp` (sk-sdk) is not on npm.
 - `apps/play/scripts/no-scroll.sh` calls
   `.agents/skills/sk-playtest/scripts/browser-click.sh` and
   `provision-tile-browser.sh` calls `scripts/ci/runners/toolchain/browser-deps.sh`
