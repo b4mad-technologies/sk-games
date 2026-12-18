@@ -51,7 +51,7 @@ skips the define inject; `isDevAuthEnabled()` is `import.meta.env.DEV` only).
 |---|---|---|
 | `VITE_SPELLKAVE_GATEWAY_URL` | yes | Gateway origin (`https://mcp.spellkave.com` or local) |
 | `VITE_SPELLKAVE_PUBLIC_SITE_URL` | no | Catalog `index.json` base; unset → `public/demo-data` |
-| `VITE_SPELLKAVE_API_URL` | no | Account API origin; unset → `https://api.spellkave.com` |
+| `VITE_SPELLKAVE_API_URL` | no | Optional development account filter. Unset uses the public catalog. |
 | `VITE_SPELLKAVE_PLAY_URL` | no | SpacetimeDB WS for seats / my-seat marker |
 | `VITE_WORKOS_CLIENT_ID` / `VITE_WORKOS_ISSUER` | prod login | AuthKit public SPA |
 | `VITE_SPELLKAVE_DEV_TOKEN_FILE` | local only | Play-stage token auto-seed |

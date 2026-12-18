@@ -1,5 +1,3 @@
-export const DEFAULT_ACCOUNT_API_URL = "https://api.spellkave.com";
-
 export interface AccountWorldSummary {
 	slug: string;
 	display_name: string;
@@ -111,21 +109,22 @@ async function readError(response: Response, fallback: string): Promise<AccountA
 	return new AccountApiError(description === "" ? fallback : description, response.status, code);
 }
 
-export function readAccountApiUrl(
-	env: Record<string, string | undefined>,
-	playOrigin = "https://play.spellkave.com",
-): string {
-	const raw = env.VITE_SPELLKAVE_API_URL?.trim() ?? "";
-	if (raw === "") return `${playOrigin.replace(/\/+$/, "")}/api`;
+export function readAccountApiUrl(env: Record<string, string | undefined>): string {
+	const raw = env.VITE_SPELLKAVE_API_URL?.trim();
+	if (!raw) return "";
 	try {
 		const url = new URL(raw);
-		if (url.protocol !== "https:" && url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
-			return DEFAULT_ACCOUNT_API_URL;
-		}
+		const local = url.hostname === "127.0.0.1" || url.hostname === "localhost";
+		if (url.protocol !== "https:" && !(local && url.protocol === "http:")) return "";
 		return raw.replace(/\/+$/, "");
 	} catch {
-		return DEFAULT_ACCOUNT_API_URL;
+		return "";
 	}
+}
+
+function accountBase(baseUrl: string): string {
+	if (!baseUrl) throw new Error("The account service is unavailable.");
+	return baseUrl.replace(/\/+$/, "");
 }
 
 export async function fetchAccount(
@@ -133,7 +132,7 @@ export async function fetchAccount(
 	token: string,
 	fetchImpl: typeof fetch = fetch,
 ): Promise<AccountGetResponse> {
-	const response = await fetchImpl(`${baseUrl.replace(/\/+$/, "")}/v1/account`, {
+	const response = await fetchImpl(`${accountBase(baseUrl)}/v1/account`, {
 		headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
 	});
 	if (!response.ok)
@@ -149,7 +148,7 @@ export async function fetchSeats(
 	fetchImpl: typeof fetch = fetch,
 ): Promise<SeatBoardRow[]> {
 	const response = await fetchImpl(
-		`${baseUrl.replace(/\/+$/, "")}/v1/worlds/${encodeURIComponent(slug)}/seats`,
+		`${accountBase(baseUrl)}/v1/worlds/${encodeURIComponent(slug)}/seats`,
 		{ headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } },
 	);
 	if (!response.ok) throw await readError(response, "The heroes of this world are unavailable.");
@@ -168,7 +167,7 @@ export async function claimSeat(
 	fetchImpl: typeof fetch = fetch,
 ): Promise<ClaimSeatResponse> {
 	const response = await fetchImpl(
-		`${baseUrl.replace(/\/+$/, "")}/v1/worlds/${encodeURIComponent(slug)}/seats/${encodeURIComponent(actorId)}/claim`,
+		`${accountBase(baseUrl)}/v1/worlds/${encodeURIComponent(slug)}/seats/${encodeURIComponent(actorId)}/claim`,
 		{ method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } },
 	);
 	if (!response.ok) throw await readError(response, "This hero could not be claimed.");
@@ -183,7 +182,7 @@ export async function releaseSeat(
 	fetchImpl: typeof fetch = fetch,
 ): Promise<void> {
 	const response = await fetchImpl(
-		`${baseUrl.replace(/\/+$/, "")}/v1/worlds/${encodeURIComponent(slug)}/seats/release`,
+		`${accountBase(baseUrl)}/v1/worlds/${encodeURIComponent(slug)}/seats/release`,
 		{ method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" } },
 	);
 	if (!response.ok) throw await readError(response, "This hero could not be released.");
