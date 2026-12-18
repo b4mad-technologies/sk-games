@@ -45,6 +45,7 @@ const openWorld = vi.hoisted(() =>
 vi.mock("./lib/world-client", () => ({ openWorld }));
 
 afterEach(() => {
+	delete (window as Window & { spellkaveMapsReady?: boolean }).spellkaveMapsReady;
 	opened.length = 0;
 	openWorld.mockClear();
 	window.sessionStorage.clear();
@@ -67,7 +68,6 @@ function stubFetch() {
 describe("maps sign-out tears down the world connections", () => {
 	it("disconnects every opened world handle when the sign-in marker disappears", async () => {
 		stubFetch();
-		(window as Window & { spellkaveMapsReady?: boolean }).spellkaveMapsReady = true;
 		document.cookie = "sk_signed_in=1; path=/";
 		window.sessionStorage.setItem(
 			SESSION_STORAGE_KEY,
@@ -79,6 +79,11 @@ describe("maps sign-out tears down the world connections", () => {
 			}),
 		);
 		render(App);
+		// The canvas resets readiness on mount. Signal it after the catalog
+		// renders, even when there is no account request to wait for.
+		await screen.findByTestId("map-canvas");
+		(window as Window & { spellkaveMapsReady?: boolean }).spellkaveMapsReady = true;
+		window.dispatchEvent(new Event("spellkave-maps-ready"));
 		await waitFor(() => expect(openWorld).toHaveBeenCalled());
 		await waitFor(() => expect(window.sessionStorage.getItem(MARKER_SEEN_STORAGE_KEY)).toBe("1"));
 		expect(opened.length).toBeGreaterThan(0);
