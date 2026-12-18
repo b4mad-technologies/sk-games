@@ -9,9 +9,10 @@ describe("account API location", () => {
 		expect(readAccountApiUrl({ VITE_SPELLKAVE_API_URL: "http://api.example" })).toBe("");
 	});
 
-	it("does not fetch an account from the page origin by default", async () => {
+	it("does not send account or claim requests to the page origin by default", async () => {
 		const request = vi.fn();
 		await expect(fetchAccount("", "", request)).rejects.toThrow("unavailable");
+		await expect(claimSeat("", "", "demo1", "7", request)).rejects.toThrow("unavailable");
 		expect(request).not.toHaveBeenCalled();
 	});
 
