@@ -142,7 +142,7 @@
 	const env = import.meta.env as Record<string, string | undefined>;
 	const authConfig = readAuthConfig(env);
 	const origin = typeof window === "undefined" ? "https://play.spellkave.com" : window.location.origin;
-	const accountApiUrl = readAccountApiUrl(env, origin);
+	const accountApiUrl = readAccountApiUrl(env);
 	const catalogUrl = publicSiteBaseUrl(env);
 	const worldUrl = readWorldUrl(env, origin);
 	/** Gateway origin for the map tile's canvas; `null` degrades to the tile's own blocked state. */

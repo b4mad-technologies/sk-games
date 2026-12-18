@@ -90,7 +90,7 @@ describe("maps App (smoke)", () => {
 		expect(screen.queryByTestId("maps-drawer-radar")).toBeNull();
 		const fetched = fetchMock.mock.calls.map((call) => String(call[0]));
 		expect(fetched.some((url) => url.includes("/index.json"))).toBe(true);
-		expect(fetched.some((url) => url.includes("api.spellkave.com"))).toBe(false);
+		expect(fetched.some((url) => url.includes("/v1/account"))).toBe(false);
 	});
 
 	function storeSession(): void {

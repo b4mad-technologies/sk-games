@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { readAccountApiUrl, worldIsReachable } from "./account-api";
 
 describe("readAccountApiUrl", () => {
-	it("defaults to the hosted Account API", () => {
-		expect(readAccountApiUrl({})).toBe("https://api.spellkave.com");
+	it("leaves account requests disabled without a valid explicit URL", () => {
+		expect(readAccountApiUrl({})).toBe("");
+		expect(readAccountApiUrl({ VITE_SPELLKAVE_API_URL: "invalid" })).toBe("");
+		expect(readAccountApiUrl({ VITE_SPELLKAVE_API_URL: "http://api.example" })).toBe("");
 	});
 
 	it("accepts an explicit https origin", () => {

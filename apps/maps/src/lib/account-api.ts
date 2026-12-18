@@ -1,10 +1,3 @@
-/**
- * Browser Account API client for Maps. Unlike Play, Maps is a static SPA
- * (no Worker proxy), so this talks to the API origin directly.
- */
-
-export const DEFAULT_ACCOUNT_API_URL = "https://api.spellkave.com";
-
 export interface AccountWorldSummary {
 	slug: string;
 	display_name: string;
@@ -40,16 +33,15 @@ async function readJson<T>(response: Response, what: string): Promise<T> {
 }
 
 export function readAccountApiUrl(env: Record<string, string | undefined>): string {
-	const raw = env.VITE_SPELLKAVE_API_URL?.trim() ?? "";
-	if (raw === "") return DEFAULT_ACCOUNT_API_URL;
+	const raw = env.VITE_SPELLKAVE_API_URL?.trim();
+	if (!raw) return "";
 	try {
 		const url = new URL(raw);
-		if (url.protocol !== "https:" && url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
-			return DEFAULT_ACCOUNT_API_URL;
-		}
+		const local = url.hostname === "127.0.0.1" || url.hostname === "localhost";
+		if (url.protocol !== "https:" && !(local && url.protocol === "http:")) return "";
 		return raw.replace(/\/+$/, "");
 	} catch {
-		return DEFAULT_ACCOUNT_API_URL;
+		return "";
 	}
 }
 

@@ -263,7 +263,7 @@
 				if (cancelled) return;
 				let nextWorlds = index.worlds;
 				// Local DEV pin: do not filter the catalog through the hosted Account API.
-				if (devDb === "") {
+				if (devDb === "" && accountApiUrl) {
 					try {
 						const account = await fetchAccount(accountApiUrl, token);
 						if (cancelled) return;

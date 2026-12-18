@@ -37,6 +37,6 @@ status = 200
 # Observe before enforcing: per-app browser qualification is a separate rollout.
 [csp]
 mode = "report-only"
-connect = ["'self'", "https://login.spellkave.com", "https://api.workos.com", "https://faithful-century-17.authkit.app", "https://api.spellkave.com", "https://mcp.spellkave.com", "https://pub-ea8569d32ce14599a073902fa19300fb.r2.dev", "https://telemetry.spellkave.com", "wss://world.spellkave.com"]
+connect = ["'self'", "https://login.spellkave.com", "https://api.workos.com", "https://faithful-century-17.authkit.app", "https://mcp.spellkave.com", "https://pub-ea8569d32ce14599a073902fa19300fb.r2.dev", "https://telemetry.spellkave.com", "wss://world.spellkave.com"]
 images = ["'self'", "data:", "blob:"]
 fonts = ["'self'"]
